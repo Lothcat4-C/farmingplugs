@@ -2,9 +2,10 @@ package me.lothcat.farmingplus.Plugin.Managers;
 
 import me.lothcat.farmingplus.Plugin.Configs;
 import me.lothcat.farmingplus.Plugin.Items;
+import me.lothcat.farmingplus.Plugin.Managers.ManagerHelpers.ChunkRef;
+import me.lothcat.farmingplus.Plugin.Managers.ManagerHelpers.Ingredients;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -25,7 +26,6 @@ import org.joml.Vector3f;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -79,16 +79,6 @@ public final class JarManager {
         }
     }
 
-    private record ChunkRef(UUID world, long key) {
-        static ChunkRef of(Block b) {
-            return new ChunkRef(b.getWorld().getUID(), Chunk.getChunkKey(b.getX() >> 4, b.getZ() >> 4));
-        }
-
-        static ChunkRef of(Chunk c) {
-            return new ChunkRef(c.getWorld().getUID(), c.getChunkKey());
-        }
-    }
-
     private final JavaPlugin plugin;
     private final NamespacedKey jarsKey;
 
@@ -131,7 +121,7 @@ public final class JarManager {
                 plugin.getLogger().warning("recipes.yml: jar recipe '" + id + "' needs 1 to " + MAX_INGREDIENTS + " ingredients.");
                 continue;
             }
-            String bad = firstInvalid(ingredients);
+            String bad = Ingredients.firstInvalid(ingredients);
             if (bad != null) {
                 plugin.getLogger().warning("recipes.yml: jar recipe '" + id + "' has an unknown ingredient '" + bad + "'.");
                 continue;
@@ -148,67 +138,13 @@ public final class JarManager {
         plugin.getLogger().info("Loaded " + recipes.size() + " jar recipes.");
     }
 
-    private String firstInvalid(List<String> tokens) {
-        for (String token : tokens) {
-            if (token.startsWith("#")) {
-                if (Items.idsWithTag(token.substring(1)).isEmpty()) return token;
-            } else if (!Items.exists(token)) {
-                Material m = Material.matchMaterial(token);
-                if (m == null || !m.isItem()) return token;
-            }
-        }
-        return null;
-    }
-
     // ------------------------------------------------------------------
-    // Item keys and ingredient matching
+    // Ingredient matching (shared helpers live in Ingredients)
     // ------------------------------------------------------------------
-
-    /** A custom item's id, or the vanilla material name in UPPERCASE. */
-    public static String keyOf(ItemStack item) {
-        String id = Items.idOf(item);
-        return id != null ? id : item.getType().name();
-    }
-
-    private static ItemStack stackOf(String key) {
-        if (Items.exists(key)) return Items.get(key, 1);
-        Material m = Material.matchMaterial(key);
-        return m == null ? null : new ItemStack(m);
-    }
-
-    private static boolean tokenMatches(String token, String key) {
-        if (token.startsWith("#")) return Items.idsWithTag(token.substring(1)).contains(key);
-        return token.equals(key);
-    }
-
-    /**
-     * Gives each content item its own ingredient slot. Returns the slots left unfilled,
-     * or null if some content item doesn't fit this recipe.
-     */
-    private static List<String> assign(List<String> recipe, List<String> contents) {
-        List<String> remaining = new ArrayList<>(recipe);
-        List<String> unmatched = new ArrayList<>();
-        for (String c : contents) {
-            if (!remaining.remove(c)) unmatched.add(c);            // exact ingredients first
-        }
-        for (String c : unmatched) {
-            boolean placed = false;
-            for (Iterator<String> it = remaining.iterator(); it.hasNext(); ) {
-                String token = it.next();
-                if (token.startsWith("#") && tokenMatches(token, c)) {   // then tag slots
-                    it.remove();
-                    placed = true;
-                    break;
-                }
-            }
-            if (!placed) return null;
-        }
-        return remaining;
-    }
 
     private JarRecipe findExact(List<String> contents) {
         for (JarRecipe r : recipes.values()) {
-            List<String> left = assign(r.ingredients(), contents);
+            List<String> left = Ingredients.assign(r.ingredients(), contents);
             if (left != null && left.isEmpty()) return r;
         }
         return null;
@@ -219,7 +155,7 @@ public final class JarManager {
         List<String> next = new ArrayList<>(contents);
         next.add(key);
         for (JarRecipe r : recipes.values()) {
-            if (assign(r.ingredients(), next) != null) return true;
+            if (Ingredients.assign(r.ingredients(), next) != null) return true;
         }
         return false;
     }
@@ -294,7 +230,7 @@ public final class JarManager {
         } else {
             if (Items.exists(JAR_ID)) out.add(Items.get(JAR_ID, 1));
             for (String key : j.contents) {
-                ItemStack s = stackOf(key);
+                ItemStack s = Ingredients.stackOf(key);
                 if (s != null) out.add(s);
             }
         }

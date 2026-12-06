@@ -107,6 +107,18 @@ items:
     material: PAPER
     name: "Cooking Pot (full)"
 
+  # How a pot looks when it's placed on a campfire (normal or soul, lit or not). Both are optional:
+  # leave them out and pots on campfires use the looks above. If only cooking_pot_campfire exists,
+  # it's used for full pots on a campfire too. Only the model matters; nobody holds these items.
+  # Remove the # marks and set your own model paths:
+  # cooking_pot_campfire:          # empty pot on a campfire
+  #   material: PAPER
+  #   model: "pot/cooking_pot_campfire"
+  #
+  # cooking_pot_campfire_full:     # pot on a campfire that holds something
+  #   material: PAPER
+  #   model: "pot/cooking_pot_campfire_full"
+
   jar:
     material: PAPER
     name: "<white>Glass Jar"
@@ -165,3 +177,27 @@ items:
       seconds: 0.8
     tags: [greens]
     model: "lettuce/shredded_lettuce"
+
+  # =====================================================================
+  # DRYING RACK
+  # =====================================================================
+  drying_rack:
+    material: PAPER
+    name: "<white>Drying Rack"
+    lore:
+      - "<gray>Hang up to 4 things on it to dry."
+      - "<gray>Dries faster in the sun, stops in the rain."
+    model: "tools/drying_rack"
+
+  beef_jerky:
+    material: PAPER
+    name: "<white>Beef Jerky"
+    lore:
+      - "<gray>Chewy, salty and keeps forever."
+    food:
+      nutrition: 5
+      saturation: 6.0
+    consumable:
+      seconds: 1.2
+    tags: [meat]
+    model: "food/beef_jerky"

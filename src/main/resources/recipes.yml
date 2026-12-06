@@ -100,3 +100,47 @@ recipes:
     type: combine
     ingredients: [IRON_INGOT, STICK]
     result: iron_knife
+
+  # ---------- drying rack (type: drying) ----------
+  #   input    the item hung on the rack (custom id, UPPERCASE vanilla item, or "#tag")
+  #   result   what it turns into, amount (default 1)
+  #   seconds  drying time at speed 1.0; see drying-settings below for what changes the speed
+  beef_jerky:
+    type: drying
+    input: BEEF
+    result: beef_jerky
+    seconds: 240
+
+  dried_kelp_rack:
+    type: drying
+    input: KELP
+    result: DRIED_KELP
+    seconds: 45
+
+  rotten_flesh_leather:              # a slow, cheap source of leather
+    type: drying
+    input: ROTTEN_FLESH
+    result: LEATHER
+    seconds: 600
+
+  drying_rack:
+    type: combine
+    ingredients: [STICK, STICK, STICK, STRING, STRING]
+    result: drying_rack
+
+# How fast drying racks work. Run /crops reload after editing.
+#   default-rate   speed in biomes not listed (1.0 = the recipe's seconds)
+#   sun-bonus      multiplier when the rack can see the sky, during the day, in clear weather
+#   biomes         speed per biome id (see F3). Rain or snow falling on the rack always pauses it;
+#                  deserts, savannas and badlands never get rain, so they never pause.
+drying-settings:
+  default-rate: 1.0
+  sun-bonus: 1.5
+  biomes:
+    "minecraft:desert": 2.0
+    "minecraft:badlands": 2.0
+    "minecraft:savanna": 1.5
+    "minecraft:nether_wastes": 2.5
+    "minecraft:swamp": 0.5
+    "minecraft:mangrove_swamp": 0.5
+    "minecraft:jungle": 0.6

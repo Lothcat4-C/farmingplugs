@@ -34,7 +34,7 @@ import java.util.Set;
  *   cutting  -> stonecutter
  *   campfire / smoker / furnace / blasting -> the matching vanilla block
  *   combine  -> crafting table (shapeless)
- * Recipes with "type: jar", "type: pot" or "type: board" are read by JarManager, PotManager and BoardManager instead.
+ * Recipes with "type: jar", "pot", "board" or "drying" are read by JarManager, PotManager, BoardManager and RackManager instead.
  * Ingredients can be custom item ids, vanilla materials (UPPERCASE), or "#tag" groups from items.yml.
  */
 public final class StationRecipes implements Listener {
@@ -65,7 +65,8 @@ public final class StationRecipes implements Listener {
             if (s == null) continue;
 
             String type = s.getString("type", "");
-            if ("jar".equalsIgnoreCase(type) || "pot".equalsIgnoreCase(type) || "board".equalsIgnoreCase(type)) continue;   // handled by their managers
+            if ("jar".equalsIgnoreCase(type) || "pot".equalsIgnoreCase(type) || "board".equalsIgnoreCase(type)
+                    || "drying".equalsIgnoreCase(type)) continue;   // handled by their managers
 
             try {
                 NamespacedKey key = new NamespacedKey(plugin, id.toLowerCase(Locale.ROOT));
@@ -126,9 +127,9 @@ public final class StationRecipes implements Listener {
             List<ItemStack> items = new ArrayList<>();
             for (String id : Items.idsWithTag(token.substring(1))) items.add(Items.get(id, 1));
             if (items.isEmpty()) throw new IllegalArgumentException("no items have the tag '" + token + "'");
-            return new RecipeChoice.ExactChoice(items);
+            return RecipeChoice.exactChoice(items);
         }
-        if (Items.exists(token)) return new RecipeChoice.ExactChoice(Items.get(token, 1));
+        if (Items.exists(token)) return RecipeChoice.exactChoice(Items.get(token, 1));
 
         Material m = Material.matchMaterial(token);
         if (m != null && m.isItem()) return new RecipeChoice.MaterialChoice(m);

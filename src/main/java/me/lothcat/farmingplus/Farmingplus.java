@@ -15,6 +15,7 @@ import me.lothcat.farmingplus.Plugin.Managers.CropManager;
 import me.lothcat.farmingplus.Plugin.Managers.JarManager;
 import me.lothcat.farmingplus.Plugin.Managers.ManagerHelpers.StationRecipes;
 import me.lothcat.farmingplus.Plugin.Managers.PotManager;
+import me.lothcat.farmingplus.Plugin.Managers.RackManager;
 import me.lothcat.farmingplus.Plugin.Stats.CropStats;
 import me.lothcat.farmingplus.Plugin.Visuals.Occupied;
 import net.kyori.adventure.text.Component;
@@ -34,6 +35,7 @@ public final class Farmingplus extends JavaPlugin {
     private JarManager jars;
     private PotManager pots;
     private BoardManager boards;
+    private RackManager racks;
 
 
     @Override
@@ -51,21 +53,26 @@ public final class Farmingplus extends JavaPlugin {
         jars.load();
         boards = new BoardManager(this);
         boards.load();
+        racks = new RackManager(this);
+        racks.load();
         recipes = new StationRecipes(this);
         recipes.load();
         Occupied.register(crops::isCrop);
         Occupied.register(jars::isJar);
         Occupied.register(pots::isPot);
         Occupied.register(boards::isBoard);
+        Occupied.register(racks::isRack);
 
         getServer().getPluginManager().registerEvents(recipes, this);
         getServer().getPluginManager().registerEvents(new PotListener(pots), this);
         getServer().getScheduler().runTaskTimer(this, pots::tick, 20L, 20L);
-        getServer().getPluginManager().registerEvents(new JarListener(jars, crops), this);
+        getServer().getPluginManager().registerEvents(new JarListener(jars), this);
         getServer().getPluginManager().registerEvents(new RemainderListener(), this);
         getServer().getScheduler().runTaskTimer(this, jars::tick, 20L, 20L);
         getServer().getPluginManager().registerEvents(new BoardListener(boards), this);
         getServer().getScheduler().runTaskTimer(this, boards::tick, 20L, 20L);
+        getServer().getPluginManager().registerEvents(new RackListener(racks), this);
+        getServer().getScheduler().runTaskTimer(this, racks::tick, 20L, 20L);
         getServer().getPluginManager().addPermission(new Permission("mycrops.give", PermissionDefault.OP));
         getServer().getPluginManager().addPermission(new Permission("mycrops.admin", PermissionDefault.OP));
         getServer().getPluginManager().registerEvents(new CropListener(crops, stats), this);
@@ -75,16 +82,7 @@ public final class Farmingplus extends JavaPlugin {
         getServer().getScheduler().runTaskTimer(this, crops::flush, 100L, 100L);
         getServer().getScheduler().runTaskTimer(this, crops::drainPending, 1L, 1L);
 
-        for (World w : getServer().getWorlds())
-            for (Chunk c : w.getLoadedChunks()) pots.loadChunk(c);
-        for (World w : getServer().getWorlds())
-            for (Chunk c : w.getLoadedChunks()) jars.loadChunk(c);
-        for (World w : getServer().getWorlds())
-            for (Chunk c : w.getLoadedChunks()) boards.loadChunk(c);
-        for (World w : getServer().getWorlds()) {
-            for (Chunk c : w.getLoadedChunks()) crops.loadChunk(c);
-        }
-
+        loadLoadedChunks();
         registerCommands();
     }
 
@@ -94,6 +92,7 @@ public final class Farmingplus extends JavaPlugin {
         if (jars != null) jars.removeAll();
         if (pots != null) pots.removeAll();
         if (boards != null) boards.removeAll();
+        if (racks != null) racks.removeAll();
     }
 
     // ------------------------------------------------------------------
@@ -160,26 +159,41 @@ public final class Farmingplus extends JavaPlugin {
         return Command.SINGLE_SUCCESS;
     }
 
-    /** Re-reads items.yml and crops.yml and respawns every crop's visuals. */
+    /** Re-reads items.yml, crops.yml and recipes.yml and respawns everything placed in loaded chunks. */
     private void reloadAll() {
+        // Take everything down first (each writes its pending data), then load the configs, then respawn
         crops.removeAll();
+        jars.removeAll();
+        pots.removeAll();
+        boards.removeAll();
+        racks.removeAll();
+
         Items.load(this);
         crops.load();
-        recipes.load();
-        for (World w : getServer().getWorlds()) {
-            for (Chunk c : w.getLoadedChunks()) crops.loadChunk(c);
-        }
-        jars.removeAll();
         jars.load();
-        for (World w : getServer().getWorlds())
-            for (Chunk c : w.getLoadedChunks()) jars.loadChunk(c);
-        pots.removeAll();
         pots.load();
-        for (World w : getServer().getWorlds())
-            for (Chunk c : w.getLoadedChunks()) pots.loadChunk(c);
-        boards.removeAll();
         boards.load();
-        for (World w : getServer().getWorlds())
-            for (Chunk c : w.getLoadedChunks()) boards.loadChunk(c);
+        racks.load();
+        recipes.load();
+
+        loadLoadedChunks();
+    }
+
+    /**
+     * Respawns the saved stations and crops of every chunk that's already loaded (on enable and reload;
+     * after that, chunk load events take over). One pass over the chunks for all managers.
+     * Stations go first: crops are queued and spawn over the next ticks, and a tall crop checks
+     * that no station stands in the block above it.
+     */
+    private void loadLoadedChunks() {
+        for (World w : getServer().getWorlds()) {
+            for (Chunk c : w.getLoadedChunks()) {
+                pots.loadChunk(c);
+                jars.loadChunk(c);
+                boards.loadChunk(c);
+                racks.loadChunk(c);
+                crops.loadChunk(c);
+            }
+        }
     }
 }

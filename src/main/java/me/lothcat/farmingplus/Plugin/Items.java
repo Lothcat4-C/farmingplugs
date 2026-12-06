@@ -230,9 +230,13 @@ public final class Items {
         return leftover == null ? null : leftover.clone();
     }
 
-    /** Returns the custom item id of a stack, or null if it isn't one of ours. */
+    /**
+     * Returns the custom item id of a stack, or null if it isn't one of ours.
+     * Reads the item's data directly instead of through getItemMeta(), which builds a full copy
+     * of the item's meta on every call. This runs on every click, so that copy adds up.
+     */
     public static String idOf(ItemStack item) {
-        if (item == null || !item.hasItemMeta()) return null;
-        return item.getItemMeta().getPersistentDataContainer().get(idKey, PersistentDataType.STRING);
+        if (item == null || item.isEmpty()) return null;
+        return item.getPersistentDataContainer().get(idKey, PersistentDataType.STRING);
     }
 }
