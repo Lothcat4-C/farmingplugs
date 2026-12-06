@@ -127,9 +127,9 @@ public final class StationRecipes implements Listener {
             List<ItemStack> items = new ArrayList<>();
             for (String id : Items.idsWithTag(token.substring(1))) items.add(Items.get(id, 1));
             if (items.isEmpty()) throw new IllegalArgumentException("no items have the tag '" + token + "'");
-            return new RecipeChoice.ExactChoice(items);
+            return RecipeChoice.exactChoice(items);
         }
-        if (Items.exists(token)) return new RecipeChoice.ExactChoice(Items.get(token, 1));
+        if (Items.exists(token)) return RecipeChoice.exactChoice(Items.get(token, 1));
 
         Material m = Material.matchMaterial(token);
         if (m != null && m.isItem()) return new RecipeChoice.MaterialChoice(m);

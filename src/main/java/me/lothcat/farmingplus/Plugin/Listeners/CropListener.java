@@ -1,5 +1,6 @@
 package me.lothcat.farmingplus.Plugin.Listeners;
 
+import io.papermc.paper.event.block.BlockPreDispenseEvent;
 import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
 import me.lothcat.farmingplus.Plugin.Items;
 import me.lothcat.farmingplus.Plugin.Managers.CropManager;
@@ -7,9 +8,13 @@ import me.lothcat.farmingplus.Plugin.Stats.CropStats;
 import me.lothcat.farmingplus.Plugin.Visuals.Occupied;
 import net.kyori.adventure.text.Component;
 import org.bukkit.GameMode;
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.block.Dispenser;
+import org.bukkit.block.data.Directional;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -20,11 +25,11 @@ import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.event.world.EntitiesUnloadEvent;
-import org.bukkit.inventory.EquipmentSlot;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.event.world.ChunkUnloadEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
 
-import java.lang.annotation.Target;
 import java.util.Locale;
 
 public final class CropListener implements Listener {
@@ -63,6 +68,15 @@ public final class CropListener implements Listener {
         Block target = soil.getRelative(BlockFace.UP);
         if (!target.getType().isAir() || Occupied.at(target)) return;
 
+        // A crop that is two blocks high from the moment it's planted needs the space above as well
+        if (type.isTallAt(0)) {
+            Block above = target.getRelative(BlockFace.UP);
+            if (!above.getType().isAir() || Occupied.at(above)) {
+                p.sendActionBar(Component.text("This needs two blocks of space to be planted."));
+                return;
+            }
+        }
+
         if (type.rateIn(target.getBiome()) <= 0) {
             p.sendActionBar(Component.text("This can't grow in this biome."));
             return;
@@ -86,11 +100,63 @@ public final class CropListener implements Listener {
 
         Player p = e.getPlayer();
         ItemStack held = p.getInventory().getItemInMainHand();
-        if (held.getType() == Material.BONE_MEAL && crops.fertilize(crop)) {
-            if (p.getGameMode() != GameMode.CREATIVE) held.subtract();
-            return;                                   // fully grown + bone meal falls through to harvest
+        if (isBoneMeal(held)) {
+            if (crops.fertilize(crop)) {
+                if (p.getGameMode() != GameMode.CREATIVE) held.subtract();
+                return;
+            }
+            if (crops.needsRoomAbove(crop)) {
+                p.sendActionBar(Component.text("It needs room above to grow any taller."));
+                return;
+            }
+            // fully grown + bone meal falls through to harvest
         }
         if (crops.harvest(crop)) stats.recordHarvest(p, crop.type.id());
+    }
+
+    // ------------------------------------------------------------------
+    // Dispensers with bone meal
+    // ------------------------------------------------------------------
+
+    /**
+     * Vanilla bone meal only works on blocks, and our crops are entities on an air block, so a dispenser
+     * on its own would just click and fail. This makes a dispenser grow the crop in front of it by one stage.
+     *
+     * BlockPreDispenseEvent is used (not BlockDispenseEvent) because the server stops before touching
+     * the dispenser's slot when it's cancelled, so the one bone meal can be taken out here. After
+     * BlockDispenseEvent the server writes the slot back and would undo that.
+     */
+    @EventHandler(ignoreCancelled = true)
+    public void onDispenseBoneMeal(BlockPreDispenseEvent e) {
+        if (!isBoneMeal(e.getItemStack())) return;
+        Block dispenser = e.getBlock();
+        if (dispenser.getType() != Material.DISPENSER) return;            // droppers just drop the item
+        if (!(dispenser.getBlockData() instanceof Directional facing)) return;
+
+        CropManager.PlacedCrop crop = crops.cropAt(dispenser.getRelative(facing.getFacing()));
+        if (crop == null) return;                                          // not ours: vanilla handles it
+        e.setCancelled(true);
+
+        Location at = dispenser.getLocation().add(0.5, 0.5, 0.5);
+        if (!crops.fertilize(crop)) {
+            // Same as vanilla when bone meal can't be used: a click, and the bone meal stays put
+            at.getWorld().playSound(at, Sound.BLOCK_DISPENSER_FAIL, 1f, 1.2f);
+            return;
+        }
+        if (dispenser.getState(false) instanceof Dispenser d) {
+            Inventory inv = d.getInventory();
+            ItemStack slot = inv.getItem(e.getSlot());
+            if (slot != null && isBoneMeal(slot)) {
+                slot.subtract();
+                inv.setItem(e.getSlot(), slot.isEmpty() ? null : slot);
+            }
+        }
+        at.getWorld().playSound(at, Sound.BLOCK_DISPENSER_DISPENSE, 1f, 1f);
+    }
+
+    /** Plain vanilla bone meal (a custom item that happens to be made from bone meal doesn't count). */
+    private static boolean isBoneMeal(ItemStack item) {
+        return item != null && item.getType() == Material.BONE_MEAL && Items.idOf(item) == null;
     }
 
     // ------------------------------------------------------------------

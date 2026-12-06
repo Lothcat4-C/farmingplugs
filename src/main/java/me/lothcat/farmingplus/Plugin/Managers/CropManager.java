@@ -2,7 +2,9 @@ package me.lothcat.farmingplus.Plugin.Managers;
 
 import me.lothcat.farmingplus.Plugin.Configs;
 import me.lothcat.farmingplus.Plugin.Items;
+import me.lothcat.farmingplus.Plugin.Managers.ManagerHelpers.ChunkRef;
 import me.lothcat.farmingplus.Plugin.Visuals.CropVisuals;
+import me.lothcat.farmingplus.Plugin.Visuals.Occupied;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
@@ -31,6 +33,9 @@ public final class CropManager {
     // ------------------------------------------------------------------
 
     private static final long SOIL_CHECK_MS = 10_000L;
+    private static final long ROOM_CHECK_MS = 5_000L;          // how often a tall crop that's out of room looks again
+    private static final float HITBOX_SHORT = 0.8f;
+    private static final float HITBOX_TALL = 1.8f;
 
     public record DropEntry(String item, int min, int max, double chance) {}
 
@@ -38,26 +43,41 @@ public final class CropManager {
     private Set<Material> wildBlocks = EnumSet.noneOf(Material.class);
     private Set<Material> allSoils = EnumSet.noneOf(Material.class);
 
+    /**
+     * tallFromStage: the first stage that takes up two blocks (the crop's own block and the one above).
+     * Crops that are one block high at every stage have Integer.MAX_VALUE here.
+     */
     public record CropType(String id, String seedId, int maxStage, long stageMillis,
                            Map<String, Double> biomeRates, double defaultRate,
                            List<DropEntry> ripeDrops, List<DropEntry> unripeDrops,
-                           Set<Material> soils) {
+                           Set<Material> soils, int tallFromStage) {
 
         public double rateIn(Biome biome) {
             return biomeRates.getOrDefault(biome.getKey().toString(), defaultRate);
         }
 
         public boolean canGrowOn(Material material) { return soils.contains(material); }
+
+        /** Does the crop fill the block above it at this stage? */
+        public boolean isTallAt(int stage) { return stage >= tallFromStage; }
     }
 
     /** Works out when this crop's stage will next change. Call whenever plantedAt or stage changes. */
     private void scheduleNext(PlacedCrop c) {
+        if (c.stalled) {
+            c.nextStageAt = System.currentTimeMillis() + ROOM_CHECK_MS;   // look again for room above
+            return;
+        }
         if (c.stage >= c.type.maxStage() || c.rate <= 0) {
             c.nextStageAt = Long.MAX_VALUE;           // ripe, or can't grow: nothing to schedule
             return;
         }
-        double needed = (c.stage + 1) * (double) c.type.stageMillis() / c.rate;   // ms since planting
-        c.nextStageAt = c.plantedAt + (long) Math.ceil(needed);
+        c.nextStageAt = c.plantedAt + timeToReach(c, c.stage + 1);
+    }
+
+    /** Milliseconds of growth (since planting) this crop needs to reach a stage. */
+    private static long timeToReach(PlacedCrop c, int stage) {
+        return (long) Math.ceil(stage * (double) c.type.stageMillis() / c.rate);
     }
 
     public static final class PlacedCrop {
@@ -72,6 +92,7 @@ public final class CropManager {
         public int stage;
         long nextStageAt;
         long nextSoilCheckAt;
+        boolean stalled;          // ready to grow tall, but the block above is taken
 
         PlacedCrop(CropType type, Block block, ItemDisplay display, Interaction hitbox,
                    CropVisuals.Look look, double rate, long plantedAt, int stage) {
@@ -87,16 +108,6 @@ public final class CropManager {
         }
     }
 
-    private record ChunkRef(UUID world, long key) {
-        static ChunkRef of(Block b) {
-            return new ChunkRef(b.getWorld().getUID(), Chunk.getChunkKey(b.getX() >> 4, b.getZ() >> 4));
-        }
-
-        static ChunkRef of(Chunk c) {
-            return new ChunkRef(c.getWorld().getUID(), c.getChunkKey());
-        }
-    }
-
     // ------------------------------------------------------------------
     // State
     // ------------------------------------------------------------------
@@ -109,6 +120,7 @@ public final class CropManager {
     private final List<WildSource> wildSources = new ArrayList<>();
 
     private final Map<Block, PlacedCrop> crops = new HashMap<>();
+    private final Map<Block, PlacedCrop> tops = new HashMap<>();      // the upper block of crops that are two high right now
     private final Map<UUID, PlacedCrop> byHitbox = new HashMap<>();
     private final Map<ChunkRef, Set<PlacedCrop>> byChunk = new HashMap<>();
     private final Map<ChunkRef, Chunk> dirty = new HashMap<>();
@@ -130,15 +142,81 @@ public final class CropManager {
 
     public CropType typeForSeed(String seedId) { return typesBySeed.get(seedId); }
 
-    public boolean isCrop(Block b) { return crops.containsKey(b); }
+    /** True for a crop's own block, and for the block above a crop that is currently two blocks high. */
+    public boolean isCrop(Block b) { return crops.containsKey(b) || tops.containsKey(b); }
+
+    /** The crop filling this block, whether it's the crop's own block or the top half of a tall one. */
+    public PlacedCrop cropAt(Block b) {
+        PlacedCrop c = crops.get(b);
+        return c != null ? c : tops.get(b);
+    }
 
     public PlacedCrop byHitbox(UUID id) { return byHitbox.get(id); }
 
     public List<CropType> types() { return new ArrayList<>(typesById.values()); }
 
-    private int stageFor(CropType t, long plantedAt, double rate) {
-        double elapsed = Math.max(0, System.currentTimeMillis() - plantedAt);
+    private static int stageFor(CropType t, long plantedAt, double rate, long now) {
+        double elapsed = Math.max(0, now - plantedAt);
         return (int) Math.min(t.maxStage(), elapsed * rate / t.stageMillis());
+    }
+
+    // ------------------------------------------------------------------
+    // Two-block-high crops
+    // ------------------------------------------------------------------
+
+    /** Can a tall crop at this block grow into the block above it? */
+    private boolean hasRoomAbove(PlacedCrop c) {
+        Block above = c.block.getRelative(BlockFace.UP);
+        if (!above.getType().isAir()) return false;
+        PlacedCrop owner = tops.get(above);
+        if (owner != null) return owner == c;
+        return !Occupied.at(above);                  // a jar, pot, board or rack standing there
+    }
+
+    /** True if the crop's next stage would make it two blocks high but the block above is taken. */
+    public boolean needsRoomAbove(PlacedCrop c) {
+        int next = c.stage + 1;
+        return next <= c.type.maxStage() && c.type.isTallAt(next) && !c.type.isTallAt(c.stage) && !hasRoomAbove(c);
+    }
+
+    /**
+     * The stage a crop should show now, from its planting time. A crop that would grow two blocks high
+     * but has no room above waits at its last one-block stage; its planting time is moved along so the
+     * waiting doesn't count as growth (like a vanilla crop that can't grow, it simply doesn't).
+     * Returns -1 for a crop that is two blocks high from stage 0 and has no room: there's no shorter
+     * stage for it to wait at.
+     */
+    private int growthStage(PlacedCrop c, long now) {
+        int stage = stageFor(c.type, c.plantedAt, c.rate, now);
+        boolean wasTall = c.stage >= 0 && c.type.isTallAt(c.stage);
+        if (!c.type.isTallAt(stage) || wasTall || hasRoomAbove(c)) {
+            c.stalled = false;
+            return stage;
+        }
+        int waitAt = c.type.tallFromStage() - 1;
+        if (waitAt < 0) return -1;
+        long pinned = now - timeToReach(c, c.type.tallFromStage());
+        if (!c.stalled || pinned != c.plantedAt) {
+            c.plantedAt = pinned;
+            save(c.block.getChunk());
+        }
+        c.stalled = true;
+        return waitAt;
+    }
+
+    /** Sets the stage, claiming or freeing the block above as the crop becomes tall or short. */
+    private void setStage(PlacedCrop c, int stage, boolean animate) {
+        c.stage = stage;
+        updateTop(c);
+        showStage(c, animate);
+    }
+
+    private void updateTop(PlacedCrop c) {
+        Block above = c.block.getRelative(BlockFace.UP);
+        boolean tall = c.type.isTallAt(c.stage);
+        if (tall) tops.put(above, c);
+        else tops.remove(above, c);
+        c.hitbox.setInteractionHeight(tall ? HITBOX_TALL : HITBOX_SHORT);
     }
 
     // ------------------------------------------------------------------
@@ -156,9 +234,6 @@ public final class CropManager {
         wildSources.clear();
         wildBlocks = EnumSet.noneOf(Material.class);
         allSoils = EnumSet.noneOf(Material.class);
-        typesById.clear();
-        typesBySeed.clear();
-        wildSources.clear();
 
         ConfigurationSection root = Configs.load(plugin, "crops.yml").getConfigurationSection("crops");
         if (root == null) {
@@ -211,8 +286,23 @@ public final class CropManager {
                 soils.add(Material.FARMLAND);
             }
 
+            // --- height ---
+            int height = s.getInt("height", 1);
+            if (height != 1 && height != 2) {
+                plugin.getLogger().warning("crops.yml: '" + id + "' has height " + height + "; only 1 or 2 is supported, using 1.");
+                height = 1;
+            }
+            int tallFrom = Integer.MAX_VALUE;
+            if (height == 2) {
+                tallFrom = s.getInt("tall-from-stage", stages);
+                if (tallFrom < 0 || tallFrom > stages) {
+                    plugin.getLogger().warning("crops.yml: '" + id + "' tall-from-stage must be 0 to " + stages + ", using " + stages + ".");
+                    tallFrom = stages;
+                }
+            }
+
             register(new CropType(id, seed, stages, stageMillis, biomes,
-                    s.getDouble("default-rate", 1.0), ripe, unripe, soils));
+                    s.getDouble("default-rate", 1.0), ripe, unripe, soils, tallFrom));
             loadWildSeeds(id, seed, s.getConfigurationSection("wild-seeds"));
         }
         Set<Material> all = EnumSet.noneOf(Material.class);
@@ -296,6 +386,7 @@ public final class CropManager {
     public void plant(Block block, CropType type) {
         PlacedCrop crop = spawnCrop(block, type, System.currentTimeMillis());
         save(block.getChunk());
+        if (crop == null) return;                                      // had no room to stand (the listener checks first)
 
         CropVisuals.setScale(crop.display, 0.01f, false);              // start tiny
         plugin.getServer().getScheduler().runTask(plugin, () -> {      // next tick: grow to size
@@ -308,37 +399,52 @@ public final class CropManager {
         if (c.stage < c.type.maxStage()) return false;
         dropTable(c.block.getLocation().add(0.5, 0.5, 0.5), c.type.ripeDrops());
         c.plantedAt = System.currentTimeMillis();
-        c.stage = 0;
-        showStage(c, false);
+        c.stalled = false;
+        setStage(c, 0, false);
         scheduleNext(c);
         save(c.block.getChunk());
         return true;
     }
 
-    /** Breaks a crop like vanilla would: optionally rolls its drop table. */
+    /**
+     * Breaks a crop like vanilla would: optionally rolls its drop table.
+     * Works on the crop's own block or on the top half of a tall crop.
+     */
     public void breakAt(Block b, boolean drop) {
-        PlacedCrop c = crops.get(b);
+        PlacedCrop c = cropAt(b);
         if (c == null) return;
+        breakCrop(c, drop);
+    }
+
+    private void breakCrop(PlacedCrop c, boolean drop) {
         if (drop) {
             boolean ripe = c.stage >= c.type.maxStage();
-            dropTable(b.getLocation().add(0.5, 0.5, 0.5), ripe ? c.type.ripeDrops() : c.type.unripeDrops());
+            dropTable(c.block.getLocation().add(0.5, 0.5, 0.5), ripe ? c.type.ripeDrops() : c.type.unripeDrops());
         }
         removeCrop(c);
     }
 
     /** Removes a crop silently (no drops) if one exists at this block. */
     public void removeAt(Block b) {
-        PlacedCrop c = crops.get(b);
+        PlacedCrop c = cropAt(b);
         if (c != null) removeCrop(c);
     }
 
-    /** Advances one growth stage. Returns false if already fully grown or unable to grow. */
+    /**
+     * Advances one growth stage, like bone meal. Returns false if it's already fully grown, can't grow
+     * in this biome, or would grow two blocks high with no room above. Nothing should be used up then.
+     */
     public boolean fertilize(PlacedCrop c) {
-        if (c.stage >= c.type.maxStage() || c.rate <= 0) return false;
-        c.plantedAt -= (long) Math.ceil(c.type.stageMillis() / c.rate);   // exactly one stage of growth
-        c.stage = stageFor(c.type, c.plantedAt, c.rate);
+        if (c.stage >= c.type.maxStage() || c.rate <= 0 || needsRoomAbove(c)) return false;
+        long now = System.currentTimeMillis();
+        if (c.stalled) {
+            // Its planting time is pinned at "ready to grow tall", so jump to exactly the next stage
+            c.plantedAt = now - timeToReach(c, c.stage + 1);
+        } else {
+            c.plantedAt -= timeToReach(c, 1);                    // exactly one stage of growth
+        }
+        setStage(c, growthStage(c, now), true);
         scheduleNext(c);
-        showStage(c, true);
         c.block.getWorld().spawnParticle(Particle.HAPPY_VILLAGER,
                 c.block.getLocation().add(0.5, 0.5, 0.5), 8, 0.3, 0.3, 0.3);
         save(c.block.getChunk());
@@ -378,9 +484,10 @@ public final class CropManager {
     public void tick() {
         long now = System.currentTimeMillis();
         List<PlacedCrop> dead = null;
+        List<PlacedCrop> blocked = null;
 
         for (PlacedCrop c : crops.values()) {
-            // Soil safety net, checked every few seconds per crop rather than every tick
+            // Safety nets, checked every few seconds per crop rather than every tick
             if (now >= c.nextSoilCheckAt) {
                 c.nextSoilCheckAt = now + SOIL_CHECK_MS;
                 if (!c.type.canGrowOn(c.block.getRelative(BlockFace.DOWN).getType())) {
@@ -388,19 +495,25 @@ public final class CropManager {
                     dead.add(c);
                     continue;
                 }
+                // Something got into the crop's space without going through the protection events
+                // (a bucket from a dispenser, another plugin, an edit tool): it breaks like vanilla would.
+                if (!c.block.getType().isAir()
+                        || (c.type.isTallAt(c.stage) && !c.block.getRelative(BlockFace.UP).getType().isAir())) {
+                    if (blocked == null) blocked = new ArrayList<>();
+                    blocked.add(c);
+                    continue;
+                }
             }
 
             if (now < c.nextStageAt) continue;        // nothing to do yet: the common case
 
-            int stage = stageFor(c.type, c.plantedAt, c.rate);
-            if (stage != c.stage) {
-                c.stage = stage;
-                showStage(c, true);
-            }
+            int stage = growthStage(c, now);
+            if (stage != c.stage) setStage(c, stage, true);
             scheduleNext(c);
         }
 
         if (dead != null) dead.forEach(this::removeCrop);
+        if (blocked != null) for (PlacedCrop c : blocked) breakCrop(c, true);
     }
 
     // ------------------------------------------------------------------
@@ -453,11 +566,13 @@ public final class CropManager {
     /** Forget this chunk's crops in memory. The entities are non-persistent, so the game discards them. */
     public void unloadChunk(Chunk chunk) {
         flushChunk(chunk);                                   // writes pending changes first
-        pending.remove(ChunkRef.of(chunk));                  // new: drop crops still waiting to spawn
-        Set<PlacedCrop> set = byChunk.remove(ChunkRef.of(chunk));
+        ChunkRef ref = ChunkRef.of(chunk);
+        pending.remove(ref);                                 // drop crops still waiting to spawn
+        Set<PlacedCrop> set = byChunk.remove(ref);
         if (set == null) return;
         for (PlacedCrop c : set) {
             crops.remove(c.block);
+            tops.remove(c.block.getRelative(BlockFace.UP), c);
             byHitbox.remove(c.hitbox.getUniqueId());
         }
     }
@@ -512,11 +627,11 @@ public final class CropManager {
     // Entities and visuals
     // ------------------------------------------------------------------
 
+    /** Spawns a crop's entities and registers it. Returns null if it had no room and popped off instead. */
     private PlacedCrop spawnCrop(Block block, CropType type, long plantedAt) {
+        long now = System.currentTimeMillis();
         double rate = type.rateIn(block.getBiome());
-        int stage = stageFor(type, plantedAt, rate);
         CropVisuals.Look look = CropVisuals.lookFor(block);
-        float scale = CropVisuals.scaleFor(type, stage, look);
 
         World w = block.getWorld();
         Location base = block.getLocation().add(0.5, 0, 0.5);
@@ -525,25 +640,32 @@ public final class CropManager {
         displayLoc.setYaw(look.yaw());
 
         ItemDisplay display = w.spawn(displayLoc, ItemDisplay.class, d -> {
-            d.setItemStack(Items.get(type.id() + "_stage" + stage, 1));
             d.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.NONE);
-            d.setTransformation(CropVisuals.transform(scale));
             d.setPersistent(false);
         });
         Interaction hitbox = w.spawn(base, Interaction.class, i -> {
             i.setInteractionWidth(0.8f);
-            i.setInteractionHeight(0.8f);
+            i.setInteractionHeight(HITBOX_SHORT);
             i.setResponsive(true);
             i.setPersistent(false);
         });
 
-        PlacedCrop crop = new PlacedCrop(type, block, display, hitbox, look, rate, plantedAt, stage);
-        crop.nextSoilCheckAt = System.currentTimeMillis()
-                + ThreadLocalRandom.current().nextLong(SOIL_CHECK_MS);   // staggered so checks spread out
-        scheduleNext(crop);
+        PlacedCrop crop = new PlacedCrop(type, block, display, hitbox, look, rate, plantedAt, -1);
         crops.put(block, crop);
         byHitbox.put(hitbox.getUniqueId(), crop);
         byChunk.computeIfAbsent(ChunkRef.of(block), k -> new HashSet<>()).add(crop);
+
+        // Registered first, so growthStage can save the chunk if a tall crop has to wait for room
+        int stage = growthStage(crop, now);
+        if (stage < 0) {
+            // Two blocks high from the start, and the block above is taken (the config changed, or
+            // something was put there while the chunk was unloaded): it pops off like a plant with no room.
+            breakCrop(crop, true);
+            return null;
+        }
+        setStage(crop, stage, false);
+        crop.nextSoilCheckAt = now + ThreadLocalRandom.current().nextLong(SOIL_CHECK_MS);   // staggered so checks spread out
+        scheduleNext(crop);
         return crop;
     }
 
@@ -556,6 +678,7 @@ public final class CropManager {
         c.display.remove();
         c.hitbox.remove();
         crops.remove(c.block);
+        tops.remove(c.block.getRelative(BlockFace.UP), c);
         byHitbox.remove(c.hitbox.getUniqueId());
 
         ChunkRef ref = ChunkRef.of(c.block);
@@ -576,6 +699,7 @@ public final class CropManager {
             c.hitbox.remove();
         }
         crops.clear();
+        tops.clear();
         byHitbox.clear();
         byChunk.clear();
     }

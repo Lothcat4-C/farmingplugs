@@ -2,6 +2,7 @@ package me.lothcat.farmingplus.Plugin.Managers;
 
 import me.lothcat.farmingplus.Plugin.Configs;
 import me.lothcat.farmingplus.Plugin.Items;
+import me.lothcat.farmingplus.Plugin.Managers.ManagerHelpers.ChunkRef;
 import me.lothcat.farmingplus.Plugin.Managers.ManagerHelpers.Ingredients;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
@@ -87,16 +88,6 @@ public final class PotManager {
             this.recipeId = recipeId;
             this.progressMs = progressMs;
             this.servingsLeft = servingsLeft;
-        }
-    }
-
-    private record ChunkRef(UUID world, long key) {
-        static ChunkRef of(Block b) {
-            return new ChunkRef(b.getWorld().getUID(), Chunk.getChunkKey(b.getX() >> 4, b.getZ() >> 4));
-        }
-
-        static ChunkRef of(Chunk c) {
-            return new ChunkRef(c.getWorld().getUID(), c.getChunkKey());
         }
     }
 

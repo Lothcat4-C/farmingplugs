@@ -12,12 +12,14 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.block.BlockFadeEvent;
+import org.bukkit.event.block.BlockFormEvent;
 import org.bukkit.event.block.BlockFromToEvent;
 import org.bukkit.event.block.BlockPistonExtendEvent;
 import org.bukkit.event.block.BlockPistonRetractEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 
 import java.util.List;
@@ -46,16 +48,29 @@ public final class CropProtectionListener implements Listener {
         crops.breakAt(e.getBlock().getRelative(BlockFace.UP), drop);
     }
 
-    // ---- Nobody builds inside a crop's space ----
+    // ---- Nobody builds inside a crop's space (both blocks of a tall crop) ----
     @EventHandler(ignoreCancelled = true)
     public void onPlace(BlockPlaceEvent e) {
         if (crops.isCrop(e.getBlock())) e.setCancelled(true);
     }
 
+    // ---- ...or empties a bucket into it ----
+    @EventHandler(ignoreCancelled = true)
+    public void onBucket(PlayerBucketEmptyEvent e) {
+        if (crops.isCrop(e.getBlock())) e.setCancelled(true);
+    }
+
+    // ---- Snow doesn't settle inside a crop's space (a vanilla crop block would stop it too) ----
+    @EventHandler(ignoreCancelled = true)
+    public void onForm(BlockFormEvent e) {
+        if (crops.hasCrops() && crops.isCrop(e.getBlock())) e.setCancelled(true);
+    }
+
     // ---- Water / lava washes the crop away ----
+    // Fluids fire this constantly, so skip the lookup entirely when no crops are loaded.
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onFlow(BlockFromToEvent e) {
-        crops.breakAt(e.getToBlock(), true);
+        if (crops.hasCrops()) crops.breakAt(e.getToBlock(), true);
     }
 
     // ---- Explosions that destroy the soil take the crop with them ----
@@ -113,14 +128,16 @@ public final class CropProtectionListener implements Listener {
     }
 
     private boolean touchesCrop(List<Block> moved, BlockFace dir) {
-        if (!crops.hasCrops()) return false;                      // new
+        if (!crops.hasCrops()) return false;
+        BlockFace back = dir.getOppositeFace();
         for (Block b : moved) {
             if (crops.isSoil(b.getType()) && cropAbove(b)) return true;       // moving the soil
-            for (BlockFace f : new BlockFace[]{dir, dir.getOppositeFace()}) { // moving into a crop's space
-                Block dest = b.getRelative(f);
-                if (crops.isCrop(dest) || cropAbove(dest)) return true;
-            }
+            if (nextToCrop(b.getRelative(dir)) || nextToCrop(b.getRelative(back))) return true;   // into a crop's space
         }
         return false;
+    }
+
+    private boolean nextToCrop(Block dest) {
+        return crops.isCrop(dest) || cropAbove(dest);
     }
 }

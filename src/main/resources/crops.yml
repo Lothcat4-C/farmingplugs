@@ -12,6 +12,13 @@
 #   unripe-drops   table rolled when breaking a crop that is still growing
 #                  (default if omitted: one seed)
 #   wild-seeds     chance of dropping seeds when a player breaks plain plants
+#   height         1 (default) or 2. A height-2 crop fills the block above it too, like a sunflower
+#   tall-from-stage  for height 2: the first stage that is two blocks high (default: the last stage).
+#                  Earlier stages are one block high. A crop that is about to grow tall waits (and
+#                  bone meal won't work) until the block above is free, the same way a vanilla
+#                  crop simply doesn't grow when it can't.
+#                  Models for the tall stages are drawn 32 pixels high (y from 0 to 32 in the model,
+#                  the most an item model allows); they stand on the ground the same way as short ones.
 #
 # Drop table entries:  item (required), min (default 1), max (default min), chance (0.0-1.0, default 1.0)
 # Every item id must exist in items.yml.
@@ -81,3 +88,26 @@ crops:
       chance: 0.05
       min: 1
       max: 1
+
+  # =====================================================================
+  # Example of a two-block-high crop. Remove the # marks once items.yml has
+  # corn_seeds, corn and corn_stage0 .. corn_stage3 (stages 2 and 3 modelled 32 pixels high).
+  # =====================================================================
+  # corn:
+  #   seed: corn_seeds
+  #   stages: 3
+  #   stage-seconds: 90
+  #   height: 2
+  #   tall-from-stage: 2
+  #   soil: [ FARMLAND ]
+  #   biomes:
+  #     "minecraft:plains": 1.25
+  #     "minecraft:snowy_plains": 0.0
+  #   ripe-drops:
+  #     - item: corn
+  #       min: 1
+  #       max: 3
+  #     - item: corn_seeds
+  #       min: 0
+  #       max: 2
+  #       chance: 0.5

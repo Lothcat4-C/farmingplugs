@@ -2,8 +2,8 @@ package me.lothcat.farmingplus.Plugin.Listeners;
 
 import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
 import me.lothcat.farmingplus.Plugin.Items;
-import me.lothcat.farmingplus.Plugin.Managers.CropManager;
 import me.lothcat.farmingplus.Plugin.Managers.JarManager;
+import me.lothcat.farmingplus.Plugin.Managers.ManagerHelpers.Ingredients;
 import me.lothcat.farmingplus.Plugin.Visuals.Occupied;
 import net.kyori.adventure.text.Component;
 import org.bukkit.GameMode;
@@ -26,11 +26,9 @@ import org.bukkit.inventory.ItemStack;
 
 public final class JarListener implements Listener {
     private final JarManager jars;
-    private final CropManager crops;
 
-    public JarListener(JarManager jars, CropManager crops) {
+    public JarListener(JarManager jars) {
         this.jars = jars;
-        this.crops = crops;
     }
 
     // ------------------------------------------------------------------
@@ -78,7 +76,7 @@ public final class JarListener implements Listener {
         if (hasItem && jars.isJarItem(Items.idOf(held))) return;
 
         if (hasItem) {
-            String key = JarManager.keyOf(held);
+            String key = Ingredients.keyOf(held);
             if (jars.isIngredient(key)) {
                 if (jar.state == JarManager.State.EMPTY || jar.state == JarManager.State.FILLING) {
                     addIngredient(p, jar, held, key);
