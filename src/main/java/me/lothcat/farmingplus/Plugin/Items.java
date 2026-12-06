@@ -87,6 +87,7 @@ public final class Items {
             });
 
             applyFood(s, item);
+            applyDurability(s, item);
             applyConsumable(plugin, id, s, item);
 
             for (String tag : s.getStringList("tags")) {
@@ -135,6 +136,15 @@ public final class Items {
                 .saturation((float) f.getDouble("saturation", 0.5))
                 .canAlwaysEat(f.getBoolean("always-edible", false))
                 .build());
+    }
+
+    /** "durability: 250" makes the item a tool that wears out (e.g. a knife). Tools can't stack. */
+    private static void applyDurability(ConfigurationSection s, ItemStack item) {
+        int durability = s.getInt("durability", 0);
+        if (durability <= 0) return;
+        item.setData(DataComponentTypes.MAX_STACK_SIZE, 1);
+        item.setData(DataComponentTypes.MAX_DAMAGE, durability);
+        item.setData(DataComponentTypes.DAMAGE, 0);
     }
 
     private static void applyConsumable(JavaPlugin plugin, String id, ConfigurationSection s, ItemStack item) {
