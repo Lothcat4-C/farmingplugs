@@ -144,3 +144,25 @@ drying-settings:
     "minecraft:swamp": 0.5
     "minecraft:mangrove_swamp": 0.5
     "minecraft:jungle": 0.6
+
+  # ---------- charms (crafting table) ----------
+  angler_charm:
+    type: combine
+    ingredients: [STRING, STRING, PRISMARINE_SHARD, GOLD_INGOT]
+    result: angler_charm
+
+  lucky_hook_charm:                  # any two custom fish
+    type: combine
+    ingredients: ["#fish", "#fish", GOLD_INGOT, RABBIT_FOOT]
+    result: lucky_hook_charm
+
+  harvest_charm:
+    type: combine
+    ingredients: [cabbage, WHEAT, BONE_MEAL, GOLD_INGOT]
+    result: harvest_charm
+
+  sea_king_charm:
+    type: combine
+    ingredients: [angler_charm, lucky_hook_charm, golden_koi, HEART_OF_THE_SEA]
+    result: sea_king_charm
+

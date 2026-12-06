@@ -401,10 +401,13 @@ public final class CropManager {
         });
     }
 
-    /** Harvests a ripe crop and regrows it. Returns false if it wasn't ripe yet. */
-    public boolean harvest(PlacedCrop c) {
+    /**
+     * Harvests a ripe crop and regrows it. Returns false if it wasn't ripe yet.
+     * fortune is the harvesting player's crop-fortune from charms (0 for none): 0.25 = 25% more drops.
+     */
+    public boolean harvest(PlacedCrop c, double fortune) {
         if (c.stage < c.type.maxStage()) return false;
-        dropTable(c.block.getLocation().add(0.5, 0.5, 0.5), c.type.ripeDrops());
+        dropTable(c.block.getLocation().add(0.5, 0.5, 0.5), c.type.ripeDrops(), fortune);
         c.plantedAt = System.currentTimeMillis();
         c.stalled = false;
         setStage(c, 0, false);
@@ -418,15 +421,26 @@ public final class CropManager {
      * Works on the crop's own block or on the top half of a tall crop.
      */
     public void breakAt(Block b, boolean drop) {
+        breakAt(b, drop, 0);
+    }
+
+    /** As breakAt, for a player breaking it: their crop-fortune boosts the drops if it was ripe. */
+    public void breakAt(Block b, boolean drop, double fortune) {
         PlacedCrop c = cropAt(b);
         if (c == null) return;
-        breakCrop(c, drop);
+        breakCrop(c, drop, fortune);
     }
 
     private void breakCrop(PlacedCrop c, boolean drop) {
+        breakCrop(c, drop, 0);
+    }
+
+    private void breakCrop(PlacedCrop c, boolean drop, double fortune) {
         if (drop) {
             boolean ripe = c.stage >= c.type.maxStage();
-            dropTable(c.block.getLocation().add(0.5, 0.5, 0.5), ripe ? c.type.ripeDrops() : c.type.unripeDrops());
+            Location loc = c.block.getLocation().add(0.5, 0.5, 0.5);
+            if (ripe) dropTable(loc, c.type.ripeDrops(), fortune);
+            else dropTable(loc, c.type.unripeDrops(), 0);    // fortune only counts on ripe crops
         }
         removeCrop(c);
     }
@@ -462,13 +476,27 @@ public final class CropManager {
     // Drops
     // ------------------------------------------------------------------
 
-    /** Rolls every entry independently: chance first, then a random amount between min and max. */
-    private void dropTable(Location loc, List<DropEntry> table) {
+    /**
+     * Rolls every entry independently: chance first, then a random amount between min and max.
+     * A fortune bonus then scales each amount that dropped (see CharmManager.boosted).
+     */
+    private void dropTable(Location loc, List<DropEntry> table, double fortune) {
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         for (DropEntry d : table) {
             if (d.chance() < 1.0 && rng.nextDouble() >= d.chance()) continue;
             int amount = d.min() >= d.max() ? d.min() : rng.nextInt(d.min(), d.max() + 1);
-            if (amount > 0) loc.getWorld().dropItemNaturally(loc, Items.get(d.item(), amount));
+            amount = CharmManager.boosted(amount, fortune);
+            if (amount > 0) dropStack(loc, d.item(), amount);
+        }
+    }
+
+    /** Drops an amount as full stacks (fortune can push it past one stack). */
+    private static void dropStack(Location loc, String itemId, int amount) {
+        int max = Items.get(itemId, 1).getMaxStackSize();
+        while (amount > 0) {
+            int n = Math.min(max, amount);
+            loc.getWorld().dropItemNaturally(loc, Items.get(itemId, n));
+            amount -= n;
         }
     }
 
@@ -480,7 +508,7 @@ public final class CropManager {
         for (WildSource w : wildSources) {
             if (!w.blocks().contains(block.getType())) continue;
             if (!w.biomes().isEmpty() && !w.biomes().contains(biome)) continue;
-            dropTable(loc, List.of(w.drop()));
+            dropTable(loc, List.of(w.drop()), 0);
         }
     }
 

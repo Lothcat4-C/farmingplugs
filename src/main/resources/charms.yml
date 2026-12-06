@@ -1,0 +1,31 @@
+# charms.yml - items that boost a stat while they are anywhere in a player's inventory
+# (hotbar, main inventory, armour slots or offhand).
+#
+# The key must be an item id from items.yml. Give it one or more of these stats:
+#   fishing-speed     bites come sooner. 0.15 = waits are 15% shorter. Works on top of Lure.
+#   fishing-fortune   bonus catches when you fish up a fish. 0.3 = 30% chance of one more;
+#                     1.5 = one more, plus a 50% chance of a second. Bonus fish go straight to the inventory.
+#   crop-fortune      more drops from ripe crops you harvest or break. 0.25 = 25% more on average.
+#
+# Each different charm counts once, however many copies a player carries. Stats from different charms
+# add up, then are capped by the values below.
+
+caps:
+  fishing-speed: 0.5          # can't go above 0.95
+  fishing-fortune: 1.0
+  crop-fortune: 1.0
+
+charms:
+
+  angler_charm:
+    fishing-speed: 0.15
+
+  lucky_hook_charm:
+    fishing-fortune: 0.3
+
+  harvest_charm:
+    crop-fortune: 0.25
+
+  sea_king_charm:             # stronger, and boosts two stats at once
+    fishing-speed: 0.2
+    fishing-fortune: 0.5
