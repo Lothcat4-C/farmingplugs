@@ -57,7 +57,8 @@ public final class BoardListener implements Listener {
     @EventHandler
     public void onPlaceBoard(PlayerInteractEvent e) {
         if (e.getHand() != EquipmentSlot.HAND || e.getAction() != Action.RIGHT_CLICK_BLOCK) return;
-        if (!boards.isBoardItem(Items.idOf(e.getItem()))) return;
+        String boardId = Items.idOf(e.getItem());
+        if (!boards.isBoardItem(boardId)) return;
 
         e.setCancelled(true);
         Block support = e.getClickedBlock();
@@ -68,7 +69,7 @@ public final class BoardListener implements Listener {
 
         Player p = e.getPlayer();
         float yaw = Math.round((p.getLocation().getYaw() + 180f) / 45f) * 45f;   // face the player, snapped to 45 degrees
-        boards.place(target, yaw);
+        boards.place(target, yaw, boardId);
 
         target.getWorld().playSound(target.getLocation().add(0.5, 0.1, 0.5), Sound.BLOCK_WOOD_PLACE, 1f, 1.1f);
         if (p.getGameMode() != GameMode.CREATIVE) p.getInventory().getItemInMainHand().subtract();

@@ -129,13 +129,44 @@ items:
     material: PAPER
     name: "Jar (working)"
 
-  cutting_board:
+  # ---- Cutting boards: any item with  tags: [cutting_board]  can be placed as a board.
+  # ---- Each wood type is its own item with its own model; a placed board keeps its type
+  # ---- and drops the same item when picked up. They all cut the same recipes.
+  cutting_board:                     # oak
     material: PAPER
     name: "<white>Cutting Board"
     lore:
       - "<gray>Place it on a table, put food on it,"
       - "<gray>then chop it with a knife."
+    tags: [cutting_board]
     model: "tools/cutting_board"
+
+  spruce_cutting_board:
+    material: PAPER
+    name: "<white>Spruce Cutting Board"
+    lore:
+      - "<gray>Place it on a table, put food on it,"
+      - "<gray>then chop it with a knife."
+    tags: [cutting_board]
+    model: "tools/spruce_cutting_board"
+
+  birch_cutting_board:
+    material: PAPER
+    name: "<white>Birch Cutting Board"
+    lore:
+      - "<gray>Place it on a table, put food on it,"
+      - "<gray>then chop it with a knife."
+    tags: [cutting_board]
+    model: "tools/birch_cutting_board"
+
+  dark_oak_cutting_board:
+    material: PAPER
+    name: "<white>Dark Oak Cutting Board"
+    lore:
+      - "<gray>Place it on a table, put food on it,"
+      - "<gray>then chop it with a knife."
+    tags: [cutting_board]
+    model: "tools/dark_oak_cutting_board"
 
   # ---- Knives: any item with  tags: [knife]  can cut on a board (recipes use tool: "#knife" by default).
   # ---- "durability" makes an item wear out like a vanilla tool (1 point per chop).

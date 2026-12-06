@@ -44,7 +44,8 @@ import java.util.concurrent.ThreadLocalRandom;
  * Recipes are the entries with "type: board" in recipes.yml.
  */
 public final class BoardManager {
-    public static final String BOARD_ID = "cutting_board";        // the board item in items.yml
+    public static final String BOARD_TAG = "cutting_board";       // any item with  tags: [cutting_board]  in items.yml is a board
+    public static final String BOARD_ID = "cutting_board";        // the original board item: always a board, tagged or not
     public static final String DEFAULT_TOOL = "#knife";           // any item with  tags: [knife]  in items.yml
 
     // ---- tweak these to fit your resource pack models ----
@@ -67,16 +68,18 @@ public final class BoardManager {
         final ItemDisplay display;
         final Interaction hitbox;
         final float yaw;
+        public final String itemId;  // which board item it is (its wood type): its look, and what it drops
         ItemDisplay food;            // the ingredient lying on the board, or null when empty
         public String contents;      // ingredient key, or null
         String recipeId;
         public int cutsDone;
 
-        PlacedBoard(Block block, ItemDisplay display, Interaction hitbox, float yaw) {
+        PlacedBoard(Block block, ItemDisplay display, Interaction hitbox, float yaw, String itemId) {
             this.block = block;
             this.display = display;
             this.hitbox = hitbox;
             this.yaw = yaw;
+            this.itemId = itemId;
         }
     }
 
@@ -102,8 +105,9 @@ public final class BoardManager {
     public void load() {
         recipes.clear();
 
-        if (!Items.exists(BOARD_ID)) {
-            plugin.getLogger().warning("items.yml has no '" + BOARD_ID + "' item; cutting boards won't work until you add one.");
+        if (fallbackBoardItem() == null) {
+            plugin.getLogger().warning("items.yml has no cutting board item (an item tagged '" + BOARD_TAG
+                    + "', or one called '" + BOARD_ID + "'); cutting boards won't work until you add one.");
         }
 
         ConfigurationSection root = Configs.load(plugin, "recipes.yml").getConfigurationSection("recipes");
@@ -186,7 +190,21 @@ public final class BoardManager {
         return null;
     }
 
-    public boolean isBoardItem(String id) { return BOARD_ID.equals(id); }
+    /** Any item tagged cutting_board, plus the original cutting_board item. */
+    public boolean isBoardItem(String id) {
+        if (id == null || !Items.exists(id)) return false;
+        return BOARD_ID.equals(id) || Items.idsWithTag(BOARD_TAG).contains(id);
+    }
+
+    /**
+     * The board item to use for a saved board whose own item was removed from items.yml:
+     * cutting_board if it exists, otherwise the first tagged board. Null if there are no boards at all.
+     */
+    private String fallbackBoardItem() {
+        if (Items.exists(BOARD_ID)) return BOARD_ID;
+        for (String id : Items.idsWithTag(BOARD_TAG)) if (Items.exists(id)) return id;
+        return null;
+    }
 
     /** Could this item be used as a cutting tool in any board recipe? Used to decide what a left-click means. */
     public boolean isAnyTool(String key) {
@@ -218,8 +236,9 @@ public final class BoardManager {
     // Placing, using, picking up
     // ------------------------------------------------------------------
 
-    public PlacedBoard place(Block target, float yaw) {
-        PlacedBoard board = spawn(target, yaw, null, null, 0);
+    /** Places a board made from this board item (check isBoardItem first). */
+    public PlacedBoard place(Block target, float yaw, String itemId) {
+        PlacedBoard board = spawn(target, yaw, itemId, null, null, 0);
         save(target.getChunk());
         return board;
     }
@@ -287,7 +306,7 @@ public final class BoardManager {
     /** Removes the board and returns the board item plus whatever was lying on it. */
     public List<ItemStack> pickUp(PlacedBoard b) {
         List<ItemStack> out = new ArrayList<>();
-        if (Items.exists(BOARD_ID)) out.add(Items.get(BOARD_ID, 1));
+        if (Items.exists(b.itemId)) out.add(Items.get(b.itemId, 1));     // the same wood it was placed as
         if (b.contents != null) {
             ItemStack s = Ingredients.stackOf(b.contents);
             if (s != null) out.add(s);
@@ -330,18 +349,24 @@ public final class BoardManager {
     // ------------------------------------------------------------------
 
     public void loadChunk(Chunk chunk) {
-        if (byChunk.containsKey(ChunkRef.of(chunk)) || !Items.exists(BOARD_ID)) return;
+        // With no board item at all, leave the saved boards untouched until one is added back
+        String fallback = fallbackBoardItem();
+        if (byChunk.containsKey(ChunkRef.of(chunk)) || fallback == null) return;
         List<String> saved = chunk.getPersistentDataContainer().get(boardsKey, PersistentDataType.LIST.strings());
         if (saved == null) return;
 
         for (String line : saved) {
             try {
-                String[] p = line.split(";", -1);      // x;y;z;yaw;contents;cutsDone
+                String[] p = line.split(";", -1);      // x;y;z;yaw;contents;cutsDone;itemId
                 Block block = chunk.getWorld().getBlockAt(
                         Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2]));
                 float yaw = Float.parseFloat(p[3]);
                 String contents = "-".equals(p[4]) ? null : p[4];
                 int cuts = Integer.parseInt(p[5]);
+                // Boards saved before wood types have no item id: they were all cutting_board.
+                // A board whose item was removed from items.yml becomes the fallback board.
+                String itemId = p.length > 6 ? p[6] : BOARD_ID;
+                if (!isBoardItem(itemId)) itemId = fallback;
 
                 String recipeId = null;
                 if (contents != null) {
@@ -354,7 +379,7 @@ public final class BoardManager {
                     }
                     // An item whose recipe was removed stays on the board, so it can still be taken back.
                 }
-                spawn(block, yaw, contents, recipeId, contents == null ? 0 : Math.max(0, cuts));
+                spawn(block, yaw, itemId, contents, recipeId, contents == null ? 0 : Math.max(0, cuts));
             } catch (RuntimeException ex) {
                 plugin.getLogger().warning("Skipping bad cutting board entry: " + line);
             }
@@ -381,7 +406,7 @@ public final class BoardManager {
         List<String> lines = new ArrayList<>();
         for (PlacedBoard b : set) {
             lines.add(b.block.getX() + ";" + b.block.getY() + ";" + b.block.getZ() + ";" + b.yaw + ";"
-                    + (b.contents == null ? "-" : b.contents) + ";" + b.cutsDone);
+                    + (b.contents == null ? "-" : b.contents) + ";" + b.cutsDone + ";" + b.itemId);
         }
         pdc.set(boardsKey, PersistentDataType.LIST.strings(), lines);
     }
@@ -449,14 +474,14 @@ public final class BoardManager {
         }, CHOP_ANIM_TICKS);
     }
 
-    private PlacedBoard spawn(Block block, float yaw, String contents, String recipeId, int cutsDone) {
+    private PlacedBoard spawn(Block block, float yaw, String itemId, String contents, String recipeId, int cutsDone) {
         World w = block.getWorld();
         Location base = block.getLocation().add(0.5, 0, 0.5);
         Location displayLoc = base.clone().add(0, BOARD_SCALE / 2, 0);   // model is centred, so lift it by half its height
         displayLoc.setYaw(yaw);
 
         ItemDisplay display = w.spawn(displayLoc, ItemDisplay.class, d -> {
-            d.setItemStack(Items.get(BOARD_ID, 1));
+            d.setItemStack(Items.get(itemId, 1));
             d.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.NONE);
             d.setTransformation(new Transformation(new Vector3f(), new AxisAngle4f(),
                     new Vector3f(BOARD_SCALE), new AxisAngle4f()));
@@ -469,7 +494,7 @@ public final class BoardManager {
             i.setPersistent(false);
         });
 
-        PlacedBoard board = new PlacedBoard(block, display, hitbox, yaw);
+        PlacedBoard board = new PlacedBoard(block, display, hitbox, yaw, itemId);
         board.contents = contents;
         board.recipeId = recipeId;
         board.cutsDone = cutsDone;

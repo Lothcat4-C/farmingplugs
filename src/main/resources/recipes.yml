@@ -91,6 +91,21 @@ recipes:
     ingredients: [OAK_SLAB, OAK_SLAB, STICK]
     result: cutting_board
 
+  spruce_cutting_board:
+    type: combine
+    ingredients: [SPRUCE_SLAB, SPRUCE_SLAB, STICK]
+    result: spruce_cutting_board
+
+  birch_cutting_board:
+    type: combine
+    ingredients: [BIRCH_SLAB, BIRCH_SLAB, STICK]
+    result: birch_cutting_board
+
+  dark_oak_cutting_board:
+    type: combine
+    ingredients: [DARK_OAK_SLAB, DARK_OAK_SLAB, STICK]
+    result: dark_oak_cutting_board
+
   flint_knife:
     type: combine
     ingredients: [FLINT, STICK]
