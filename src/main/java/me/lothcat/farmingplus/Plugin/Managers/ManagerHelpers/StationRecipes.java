@@ -34,7 +34,7 @@ import java.util.Set;
  *   cutting  -> stonecutter
  *   campfire / smoker / furnace / blasting -> the matching vanilla block
  *   combine  -> crafting table (shapeless)
- * Recipes with "type: jar" or "type: pot" are read by JarManager and PotManager instead.
+ * Recipes with "type: jar", "type: pot" or "type: board" are read by JarManager, PotManager and BoardManager instead.
  * Ingredients can be custom item ids, vanilla materials (UPPERCASE), or "#tag" groups from items.yml.
  */
 public final class StationRecipes implements Listener {
@@ -65,7 +65,7 @@ public final class StationRecipes implements Listener {
             if (s == null) continue;
 
             String type = s.getString("type", "");
-            if ("jar".equalsIgnoreCase(type) || "pot".equalsIgnoreCase(type)) continue;   // handled by their managers
+            if ("jar".equalsIgnoreCase(type) || "pot".equalsIgnoreCase(type) || "board".equalsIgnoreCase(type)) continue;   // handled by their managers
 
             try {
                 NamespacedKey key = new NamespacedKey(plugin, id.toLowerCase(Locale.ROOT));

@@ -116,3 +116,52 @@ items:
   jar_working: # how a placed jar looks while it's mixing (optional)
     material: PAPER
     name: "Jar (working)"
+
+  cutting_board:
+    material: PAPER
+    name: "<white>Cutting Board"
+    lore:
+      - "<gray>Place it on a table, put food on it,"
+      - "<gray>then chop it with a knife."
+    model: "tools/cutting_board"
+
+  # ---- Knives: any item with  tags: [knife]  can cut on a board (recipes use tool: "#knife" by default).
+  # ---- "durability" makes an item wear out like a vanilla tool (1 point per chop).
+  flint_knife:
+    material: PAPER
+    name: "<white>Flint Knife"
+    lore:
+      - "<gray>Crude, but it cuts."
+    durability: 64
+    tags: [knife]
+    model: "tools/flint_knife"
+
+  iron_knife:
+    material: PAPER
+    name: "<white>Iron Knife"
+    durability: 250
+    tags: [knife]
+    model: "tools/iron_knife"
+
+  # =====================================================================
+  # CUT FOODS (made on the cutting board)
+  # =====================================================================
+  sliced_cabbage:
+    material: PAPER
+    name: "<white>Sliced Cabbage"
+    food:
+      nutrition: 1
+      saturation: 0.6
+    tags: [greens]
+    model: "cabbage/sliced_cabbage"
+
+  shredded_lettuce:
+    material: PAPER
+    name: "<white>Shredded Lettuce"
+    food:
+      nutrition: 1
+      saturation: 0.3
+    consumable:
+      seconds: 0.8
+    tags: [greens]
+    model: "lettuce/shredded_lettuce"
