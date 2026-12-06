@@ -190,6 +190,13 @@ public final class CropManager {
         int stage = stageFor(c.type, c.plantedAt, c.rate, now);
         boolean wasTall = c.stage >= 0 && c.type.isTallAt(c.stage);
         if (!c.type.isTallAt(stage) || wasTall || hasRoomAbove(c)) {
+            if (c.stalled) {
+                // Room has just appeared. Its clock was last pinned up to ROOM_CHECK_MS ago, so start
+                // the tall stage from now; otherwise those last seconds of waiting would count as growth.
+                c.plantedAt = now - timeToReach(c, c.type.tallFromStage());
+                stage = c.type.tallFromStage();
+                save(c.block.getChunk());
+            }
             c.stalled = false;
             return stage;
         }
