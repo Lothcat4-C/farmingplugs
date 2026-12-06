@@ -23,6 +23,8 @@ This plugin is being made with heavy **help from AI**. If a user has offence to 
 - Custom fish per biome (fish.yml), each catch with a random length
 - Fish index: `/fish index` shows which fish you have and haven't caught, and your longest of each
 - Charms (charms.yml) that work anywhere in the inventory: fishing speed, fishing fortune, crop fortune
+- Cooking pot menu: right-click a pot to add or take out ingredients, watch it cook and serve it
+- Poisons (poisons.yml): hold one in the offhand and right-click to poison the food in your main hand without changing how it looks
 
 **Planed Feachers**
   - (yet to add)
