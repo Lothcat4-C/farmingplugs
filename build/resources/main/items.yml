@@ -1,0 +1,144 @@
+# items.yml - every custom item in the plugin is defined here.
+#
+# Each item has an id (the key) and these options:
+#   material   (required) the vanilla item it is based on
+#   name       display name, MiniMessage colours: <aqua>, <gold>, <light_purple>, <#ff8800> ...
+#   lore       list of lore lines
+#   model      resource pack model: "moonberry_stage0" (uses the mycrops namespace) or "namespace:name"
+#   food       nutrition / saturation / always-edible
+#   consumable seconds / animation / effects
+#
+# Tips:
+#  - Use a base material with no vanilla behaviour for foods (APPLE, PAPER).
+#    SWEET_BERRIES, CARROT or POTATO would be placed as plants by vanilla.
+#  - Every crop needs items called <cropid>_stage0 ... <cropid>_stageN (its growth visuals).
+#    These are only shown on the crop, so any material is fine until your pack models are ready.
+#  - Quote any value containing < > : or # so YAML doesn't misread it.
+
+items:
+
+  # =====================================================================
+  # MOONBERRY (grows on farmland)
+  # =====================================================================
+
+  moonberry_seeds:
+    material: WHEAT_SEEDS
+    name: "<light_purple>Moonberry Seeds"
+    lore:
+      - "<gray>Plant on farmland."
+
+  cabbage_seeds:
+    material: WHEAT_SEEDS
+    name: "<white>Cabbage Seeds"
+    model: "cabbage/cabbge_seeds"
+
+  cabbage:
+    material: WHEAT
+    name: "<white>Cabbage"
+    model: "cabbage/cabbage_item"
+
+  moonberry:
+    material: APPLE
+    name: "<aqua>Moonberry"
+    food:
+      nutrition: 3              # hunger points restored (each icon = 2)
+      saturation: 2.0
+      always-edible: false      # true = can eat even when full
+    consumable:
+      seconds: 1.6              # time to eat
+      animation: EAT            # EAT, DRINK, BLOCK, BOW, SPEAR, CROSSBOW, SPYGLASS, TOOT_HORN, BRUSH
+      effects:
+        - type: regeneration    # vanilla effect id, lowercase
+          seconds: 5
+          amplifier: 0          # 0 = level I
+          chance: 1.0           # 0.0 - 1.0
+
+  golden_moonberry:
+    material: APPLE
+    name: "<gold>Golden Moonberry"
+    lore:
+      - "<gray>A rare find."
+    food:
+      nutrition: 6
+      saturation: 8.0
+      always-edible: true
+    consumable:
+      seconds: 1.6
+      animation: EAT
+      effects:
+        - type: regeneration
+          seconds: 10
+          amplifier: 1
+        - type: absorption
+          seconds: 30
+
+  # Growth stage visuals (stage0 = sprout ... stage2 = ripe).
+  # Placeholders for now. Once your pack is ready, switch to e.g.:
+  #   material: PAPER
+  #   model: moonberry_stage0
+  moonberry_stage0:
+    material: WHEAT_SEEDS
+    name: "Moonberry Sprout"
+  moonberry_stage1:
+    material: SWEET_BERRIES
+    name: "Moonberry Growing"
+  moonberry_stage2:
+    material: GLOW_BERRIES
+    name: "Moonberry Ripe"
+
+  # =====================================================================
+  # SANDROOT (grows on sand - see crops.yml)
+  # =====================================================================
+
+  sandroot_seeds:
+    material: MELON_SEEDS
+    name: "<yellow>Sandroot Seeds"
+    lore:
+      - "<gray>Plant on sand."
+
+  sandroot:
+    material: PAPER                 # a plain ingredient, not edible
+    name: "<yellow>Sandroot"
+
+  sandroot_stage0:
+    material: MELON_SEEDS
+    name: "Sandroot Sprout"
+  sandroot_stage1:
+    material: FERN
+    name: "Sandroot Growing"
+  sandroot_stage2:
+    material: DEAD_BUSH
+    name: "Sandroot Ripe"
+
+  # =====================================================================
+  # FOODS AND POTIONS (not crops, just items)
+  # =====================================================================
+
+  nightshade_berry:
+    material: PAPER
+    name: "<dark_purple>Nightshade Berry"
+    food:
+      nutrition: 2
+      saturation: 0.5
+      always-edible: true
+    consumable:
+      seconds: 1.2
+      animation: EAT
+      effects:
+        - type: poison
+          seconds: 12
+          amplifier: 1
+        - type: nausea
+          seconds: 8
+          chance: 0.5               # only half the time
+
+  moon_tonic:                       # a drink with no hunger at all
+    material: PAPER
+    name: "<light_purple>Moon Tonic"
+    consumable:
+      seconds: 1.6
+      animation: DRINK
+      effects:
+        - type: speed
+          seconds: 30
+          amplifier: 1

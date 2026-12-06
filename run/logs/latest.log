@@ -1,0 +1,711 @@
+[14:10:25] [ServerMain/INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.4.1+10-LTS; Amazon.com Inc. Corretto-25.0.4.10.1) on Windows 11 10.0 (amd64)
+[14:10:25] [ServerMain/INFO]: [bootstrap] Loading Paper 26.3-273-main@f9a9898 (2026-12-01T09:41:35Z) for Minecraft 26.3
+[14:10:25] [ServerMain/INFO]: [PluginInitializerManager] Initializing plugins...
+[14:10:25] [ServerMain/INFO]: [PluginInitializerManager] Initialized 1 plugin
+[14:10:25] [ServerMain/INFO]: [PluginInitializerManager] Paper plugins (1):
+ - farmingplus (1.0-SNAPSHOT)
+[14:10:30] [DataConverter MCTypeRegistry init thread/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[14:10:30] [ServerMain/WARN]: You have used the Paper command line EULA agreement flag.
+[14:10:30] [ServerMain/WARN]: By using this setting you are indicating your agreement to Mojang's EULA (https://aka.ms/MinecraftEULA).
+[14:10:30] [ServerMain/WARN]: If you do not agree to the above EULA please stop your server and remove this flag immediately.
+[14:10:30] [ServerMain/INFO]: [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[14:10:31] [DataConverter MCTypeRegistry init thread/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 936.2ms
+[14:10:34] [Worker-Main-1/INFO]: Loaded 1866 advancements
+[14:10:35] [Server thread/INFO]: Starting minecraft server version 26.3
+[14:10:35] [Server thread/INFO]: Loading properties
+[14:10:35] [Server thread/INFO]: This server is running Paper version 26.3-273-main@f9a9898 (2026-12-01T09:41:35Z) (Implementing API version 26.3.build.273-stable)
+[14:10:35] [Server thread/INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[14:10:35] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[14:10:35] [Server thread/INFO]: Using 4 threads for Netty based IO
+[14:10:35] [Server thread/INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[14:10:35] [Paper FMA initialiser/INFO]: [ca.spottedleaf.moonrise.common.util.FMA] FMA supported: true (performance test)
+[14:10:35] [Server thread/INFO]: Default game type: SURVIVAL
+[14:10:35] [Server thread/INFO]: Generating keypair
+[14:10:36] [Server thread/INFO]: Starting Minecraft server on *:25565
+[14:10:36] [Server thread/INFO]: Paper: Using Java compression from Velocity.
+[14:10:36] [Server thread/INFO]: Paper: Using Java cipher from Velocity.
+[14:10:36] [Server thread/INFO]: [farmingplus] Loading server plugin farmingplus v1.0-SNAPSHOT
+[14:10:36] [Server thread/INFO]: Preparing level "world"
+[14:10:36] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:overworld'...
+[14:10:36] [Server thread/INFO]: Prepared spawn area in 11 ms
+[14:10:36] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+[14:10:36] [Server thread/INFO]: Preparing spawn area: 100%
+[14:10:36] [Server thread/INFO]: Prepared spawn area in 14 ms
+[14:10:36] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+[14:10:36] [Server thread/INFO]: Prepared spawn area in 16 ms
+[14:10:36] [Server thread/INFO]: Done preparing level "world" (0.678s)
+[14:10:36] [Server thread/INFO]: [farmingplus] Enabling farmingplus v1.0-SNAPSHOT
+[14:10:37] [Server thread/INFO]: [farmingplus] Loaded 19 items
+[14:10:37] [Server thread/INFO]: [farmingplus] Loaded 3 crops.
+[14:10:37] [Server thread/INFO]: [spark] Starting background profiler...
+[14:10:37] [Server thread/INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+[14:10:37] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[14:10:37] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[14:10:38] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[14:10:38] [Server thread/INFO]: Running delayed init tasks
+[14:10:38] [Server thread/INFO]: Done (14.763s)! For help, type "help"
+[14:10:52] [User Authenticator #0/INFO]: UUID of player Lothcat4 is 0e439af6-ab68-4015-a1dd-fe9770d6f380
+[14:10:55] [Server thread/INFO]: System chat: Lothcat4 joined the game
+[14:10:55] [Server thread/INFO]: Lothcat4[/127.0.0.1:64199] logged in with entity id 96 at ([minecraft:overworld]59.231594484107035, 64.0, -302.59613841210256)
+[14:10:59] [Server thread/WARN]: [ca.spottedleaf.moonrise.patches.chunk_system.level.entity.EntityLookup] Entity uuid already exists: 9f687131-848e-4122-9e45-77626a706a9d, mapped to Bat['Bat'/129, uuid='9f687131-848e-4122-9e45-77626a706a9d', l='ServerLevel[world]', x=-11.71, y=10.97, z=-319.02, cpos=[-1, -20], tl=0, v=false], can't add Bat['Bat'/130, uuid='9f687131-848e-4122-9e45-77626a706a9d', l='ServerLevel[world]', x=-10.22, y=11.59, z=-321.82, cpos=[-1, -21], tl=0, v=false]
+[15:31:06] [Server thread/INFO]: Lothcat4 issued server command: /crops reload
+[15:31:10] [Server thread/INFO]: [farmingplus] Loaded 7 items
+[15:31:10] [Server thread/INFO]: [farmingplus] Loaded 1 crops.
+[15:31:18] [Server thread/INFO]: Lothcat4 issued server command: /crops stats
+[15:33:29] [Server thread/INFO]: Lothcat4 issued server command: /crops reload
+[15:33:29] [Server thread/INFO]: [farmingplus] Loaded 12 items
+[15:33:29] [Server thread/INFO]: [farmingplus] Loaded 1 crops.
+[15:33:36] [Server thread/INFO]: Lothcat4 issued server command: /crops stats
+[15:35:24] [Server thread/INFO]: Lothcat4 issued server command: /crops reload
+[15:35:24] [Server thread/INFO]: [farmingplus] Loaded 11 items
+[15:35:24] [Server thread/WARN]: [farmingplus] crops.yml: 'lettuce' skipped, missing items: [lettuce_seeds]
+[15:35:24] [Server thread/INFO]: [farmingplus] Loaded 1 crops.
+[15:35:29] [Server thread/INFO]: Lothcat4 issued server command: /crops stats
+[15:35:41] [Server thread/INFO]: Lothcat4 issued server command: /moonitem lettuce_seed
+[15:35:44] [Server thread/INFO]: System chat: Lothcat4 has made the advancement [A Seedy Place]
+[15:35:53] [Server thread/INFO]: Lothcat4 issued server command: /moonitem lettuce
+[15:37:12] [Server thread/INFO]: Lothcat4 issued server command: /crops reload
+[15:37:12] [Server thread/INFO]: [farmingplus] Loaded 11 items
+[15:37:12] [Server thread/WARN]: [farmingplus] crops.yml: 'lettuce' skipped, missing items: [lettuce_seeds]
+[15:37:12] [Server thread/INFO]: [farmingplus] Loaded 1 crops.
+[15:37:26] [Server thread/INFO]: Lothcat4 issued server command: /moonitem cabbage_seeds
+[15:37:54] [Server thread/INFO]: Lothcat4 issued server command: /crops reload
+[15:37:54] [Server thread/INFO]: [farmingplus] Loaded 11 items
+[15:37:54] [Server thread/INFO]: [farmingplus] Loaded 2 crops.
+[15:38:03] [Server thread/INFO]: Lothcat4 issued server command: /moonitem cabbage_seeds
+[15:38:14] [Server thread/INFO]: Lothcat4 issued server command: /moonitem lettuce_seeds
+[15:39:10] [Server thread/INFO]: Lothcat4 issued server command: /crops stats
+[17:31:27] [Server thread/INFO]: Lothcat4 issued server command: /stop
+[17:31:35] [spark-monitoring-1-thread-1/WARN]: [spark] Timed out waiting for world statistics
+[17:31:39] [Server thread/INFO]: System chat: [Lothcat4: Stopping the server]
+[17:31:41] [Server thread/INFO]: Stopping server
+[17:31:41] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:41] [Paper Watchdog Thread/ERROR]: The server has stopped responding! This is (probably) not a Paper bug.
+[17:31:41] [Paper Watchdog Thread/ERROR]: If you see a plugin in the Server thread dump below, then please report it to that author
+[17:31:41] [Paper Watchdog Thread/ERROR]: 	 *Especially* if it looks like HTTP or MySQL operations are occurring
+[17:31:41] [Paper Watchdog Thread/ERROR]: If you see a world save or edit, then it means you did far more than your server can handle at once
+[17:31:41] [Paper Watchdog Thread/ERROR]: 	 If this is the case, consider increasing timeout-time in spigot.yml but note that this will replace the crash with LARGE lag spikes
+[17:31:41] [Paper Watchdog Thread/ERROR]: If you are unsure or still think this is a Paper bug, please report this to https://github.com/PaperMC/Paper/issues
+[17:31:41] [Paper Watchdog Thread/ERROR]: Be sure to include ALL relevant console errors and Minecraft crash reports
+[17:31:43] [spark-monitoring-1-thread-3/WARN]: [spark] Timed out waiting for world statistics
+[17:31:44] [Server thread/INFO]: [farmingplus] Disabling farmingplus v1.0-SNAPSHOT
+[17:31:44] [Paper Watchdog Thread/ERROR]: Paper version: 26.3-273-f9a9898 (MC: 26.3)
+[17:31:44] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:44] [Paper Watchdog Thread/ERROR]: Server thread dump (Look for plugins here before reporting to Paper!):
+[17:31:45] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:45] [Paper Watchdog Thread/ERROR]: Current Thread: Server thread
+[17:31:48] [Paper Watchdog Thread/ERROR]: 	PID: 50 | Suspended: false | Native: false | State: RUNNABLE
+[17:31:48] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.StackStreamFactory$FrameBuffer.setBatch(StackStreamFactory.java:968)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.StackStreamFactory$AbstractStackWalker.doStackWalk(StackStreamFactory.java:321)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.StackStreamFactory$AbstractStackWalker.callStackWalk(Native Method)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.StackStreamFactory$AbstractStackWalker.beginStackWalk(StackStreamFactory.java:418)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.StackStreamFactory$AbstractStackWalker.walkHelper(StackStreamFactory.java:261)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.StackStreamFactory$AbstractStackWalker.walk(StackStreamFactory.java:253)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.StackWalker.walk(StackWalker.java:502)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		org.bukkit.event.HandlerList.<init>(HandlerList.java:103)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		org.bukkit.event.server.PluginDisableEvent.<clinit>(PluginDisableEvent.java:13)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		io.papermc.paper.plugin.manager.PaperPluginInstanceManager.disablePlugin(PaperPluginInstanceManager.java:234)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		io.papermc.paper.plugin.manager.PaperPluginInstanceManager.disablePlugins(PaperPluginInstanceManager.java:160)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		io.papermc.paper.plugin.manager.PaperPluginManagerImpl.disablePlugins(PaperPluginManagerImpl.java:97)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		org.bukkit.plugin.SimplePluginManager.disablePlugins(SimplePluginManager.java:540)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		org.bukkit.craftbukkit.CraftServer.disablePlugins(CraftServer.java:589)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.stopServer(MinecraftServer.java:1013)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.dedicated.DedicatedServer.stopServer(DedicatedServer.java:909)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1370)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer$$Lambda/0x000000002018eb88.run(Unknown Source)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:48] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:48] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:48] [Paper Watchdog Thread/ERROR]: Entire Thread Dump:
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Reference Handler
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 13 | Suspended: false | Native: false | State: RUNNABLE
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.ref.Reference.waitForReferencePendingList(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.ref.Reference.processPendingReferences(Reference.java:246)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.ref.Reference$ReferenceHandler.run(Reference.java:208)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Finalizer
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 14 | Suspended: false | Native: false | State: WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Object.wait0(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Object.wait(Object.java:389)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Object.wait(Object.java:351)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:137)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:215)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.ref.Finalizer$FinalizerThread.run(Finalizer.java:165)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Signal Dispatcher
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 15 | Suspended: false | Native: false | State: RUNNABLE
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Attach Listener
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 16 | Suspended: false | Native: false | State: RUNNABLE
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Notification Thread
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 22 | Suspended: false | Native: false | State: RUNNABLE
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Common-Cleaner
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 23 | Suspended: false | Native: false | State: TIMED_WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Object.wait0(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Object.wait(Object.java:389)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:123)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:201)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.ref.CleanerImpl.run(CleanerImpl.java:146)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:148)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: DestroyJavaVM
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 26 | Suspended: false | Native: false | State: RUNNABLE
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Log4j2-AsyncAppenderEventDispatcher-1-Async
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 31 | Suspended: false | Native: false | State: RUNNABLE
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Thread is waiting on monitor(s):
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		Locked on:java.base@25.0.4.1/java.io.BufferedOutputStream.flush(BufferedOutputStream.java:203)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		Locked on:java.base@25.0.4.1/java.io.PrintStream.write(PrintStream.java:541)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		Locked on:java.base@25.0.4.1/sun.nio.cs.StreamEncoder.flushBuffer(StreamEncoder.java:101)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		Locked on:java.base@25.0.4.1/java.io.PrintStream.write(PrintStream.java:666)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		Locked on:net.minecrell.terminalconsole.TerminalConsoleAppender.print(TerminalConsoleAppender.java:269)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.FileOutputStream.writeBytes(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.FileOutputStream.write(FileOutputStream.java:352)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.System$Out.write(System.java:1911)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.BufferedOutputStream.flushBuffer(BufferedOutputStream.java:123)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.BufferedOutputStream.flush(BufferedOutputStream.java:203)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.PrintStream.write(PrintStream.java:541)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.cs.StreamEncoder.writeBytes(StreamEncoder.java:220)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.cs.StreamEncoder.implFlushBuffer(StreamEncoder.java:315)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.cs.StreamEncoder.flushBuffer(StreamEncoder.java:101)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.OutputStreamWriter.flushBuffer(OutputStreamWriter.java:179)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.PrintStream.write(PrintStream.java:666)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.PrintStream.print(PrintStream.java:838)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		net.minecrell.terminalconsole.TerminalConsoleAppender.print(TerminalConsoleAppender.java:269)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		net.minecrell.terminalconsole.TerminalConsoleAppender.append(TerminalConsoleAppender.java:256)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:160)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		org.apache.logging.log4j.core.config.AppenderControl.callAppender0(AppenderControl.java:133)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		org.apache.logging.log4j.core.config.AppenderControl.callAppenderPreventRecursion(AppenderControl.java:124)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		org.apache.logging.log4j.core.config.AppenderControl.callAppender(AppenderControl.java:88)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		org.apache.logging.log4j.core.appender.AsyncAppenderEventDispatcher.dispatch(AsyncAppenderEventDispatcher.java:178)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		org.apache.logging.log4j.core.appender.AsyncAppenderEventDispatcher.dispatchAll(AsyncAppenderEventDispatcher.java:117)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		org.apache.logging.log4j.core.appender.AsyncAppenderEventDispatcher.run(AsyncAppenderEventDispatcher.java:92)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: JNA Cleaner
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 37 | Suspended: false | Native: false | State: TIMED_WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Object.wait0(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Object.wait(Object.java:389)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:123)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:201)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		com.sun.jna.internal.Cleaner$CleanerThread.run(Cleaner.java:154)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Timer hack thread
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 43 | Suspended: false | Native: false | State: TIMED_WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.sleepNanos0(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.sleepNanos(Thread.java:509)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.sleep(Thread.java:540)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		net.minecraft.util.Util$10.run(Util.java:1036)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Minecraft Services Discovery
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 44 | Suspended: false | Native: false | State: TIMED_WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1804)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1166)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:883)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Worker-Main-1
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 49 | Suspended: false | Native: false | State: TIMED_WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2109)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2063)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2027)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Server thread
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 50 | Suspended: false | Native: false | State: RUNNABLE
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Thread is waiting on monitor(s):
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		Locked on:java.base@25.0.4.1/java.lang.ClassLoader.loadClass(ClassLoader.java:557)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		Locked on:io.papermc.paper.plugin.manager.PaperPluginInstanceManager.disablePlugin(PaperPluginInstanceManager.java:263)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Class.initClassName(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Class.getName(Class.java:951)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Class.getPackageName(Class.java:1154)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.ClassLoader.postDefineClass(ClassLoader.java:871)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.ClassLoader.defineClass(ClassLoader.java:963)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:144)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.net.URLClassLoader.defineClass(URLClassLoader.java:454)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.net.URLClassLoader.findClass(URLClassLoader.java:367)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.ClassLoader.loadClass(ClassLoader.java:557)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		org.bukkit.craftbukkit.scheduler.CraftScheduler.cancelTasks(CraftScheduler.java:319)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		io.papermc.paper.plugin.manager.PaperPluginInstanceManager.disablePlugin(PaperPluginInstanceManager.java:263)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		io.papermc.paper.plugin.manager.PaperPluginInstanceManager.disablePlugins(PaperPluginInstanceManager.java:160)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		io.papermc.paper.plugin.manager.PaperPluginManagerImpl.disablePlugins(PaperPluginManagerImpl.java:97)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		org.bukkit.plugin.SimplePluginManager.disablePlugins(SimplePluginManager.java:540)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		org.bukkit.craftbukkit.CraftServer.disablePlugins(CraftServer.java:589)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.stopServer(MinecraftServer.java:1013)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.dedicated.DedicatedServer.stopServer(DedicatedServer.java:909)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1370)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.MinecraftServer$$Lambda/0x000000002018eb88.run(Unknown Source)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: HttpClient-1-SelectorManager
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 57 | Suspended: false | Native: false | State: RUNNABLE
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Thread is waiting on monitor(s):
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		Locked on:java.base@25.0.4.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:130)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		Locked on:java.base@25.0.4.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:130)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.WEPoll.wait(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:108)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:130)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:142)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		platform/java.net.http@25.0.4.1/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1338)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Paper Common Worker #0
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 59 | Suspended: false | Native: false | State: WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:223)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedLongSynchronizer.acquire(AbstractQueuedLongSynchronizer.java:410)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedLongSynchronizer.acquireShared(AbstractQueuedLongSynchronizer.java:740)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		ca.spottedleaf.concurrentutil.lock.Notifier$Lock.waitUntilReady(Notifier.java:65)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		ca.spottedleaf.concurrentutil.lock.Notifier.waitUntilReady(Notifier.java:102)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		ca.spottedleaf.concurrentutil.executor.QueueExecutorRunnable.mainLoop(QueueExecutorRunnable.java:55)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		ca.spottedleaf.concurrentutil.executor.QueueExecutorRunnable.doRun(QueueExecutorRunnable.java:61)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		ca.spottedleaf.concurrentutil.executor.QueueExecutorRunnable.run(QueueExecutorRunnable.java:30)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		ca.spottedleaf.concurrentutil.util.LazyRunnable.run(LazyRunnable.java:25)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Paper I/O Worker #0
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 60 | Suspended: false | Native: false | State: WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:223)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedLongSynchronizer.acquire(AbstractQueuedLongSynchronizer.java:410)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedLongSynchronizer.acquireShared(AbstractQueuedLongSynchronizer.java:740)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		ca.spottedleaf.concurrentutil.lock.Notifier$Lock.waitUntilReady(Notifier.java:65)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		ca.spottedleaf.concurrentutil.lock.Notifier.waitUntilReady(Notifier.java:102)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		ca.spottedleaf.concurrentutil.executor.QueueExecutorRunnable.mainLoop(QueueExecutorRunnable.java:55)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		ca.spottedleaf.concurrentutil.executor.QueueExecutorRunnable.doRun(QueueExecutorRunnable.java:61)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		ca.spottedleaf.concurrentutil.executor.QueueExecutorRunnable.run(QueueExecutorRunnable.java:30)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		ca.spottedleaf.concurrentutil.util.LazyRunnable.run(LazyRunnable.java:25)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Paper Watchdog Thread
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 61 | Suspended: false | Native: false | State: RUNNABLE
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.management@25.0.4.1/sun.management.ThreadImpl.dumpThreads0(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.management@25.0.4.1/sun.management.ThreadImpl.dumpAllThreads(ThreadImpl.java:505)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.management@25.0.4.1/sun.management.ThreadImpl.dumpAllThreads(ThreadImpl.java:493)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		org.spigotmc.WatchdogThread.run(WatchdogThread.java:118)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Server console handler
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 52 | Suspended: false | Native: true | State: RUNNABLE
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Thread is waiting on monitor(s):
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		Locked on:java.base@25.0.4.1/java.io.BufferedInputStream.read(BufferedInputStream.java:388)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		Locked on:java.base@25.0.4.1/sun.nio.cs.StreamDecoder.read(StreamDecoder.java:186)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		Locked on:java.base@25.0.4.1/java.io.BufferedReader.readLine(BufferedReader.java:333)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.FileInputStream.readBytes(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.FileInputStream.read(FileInputStream.java:281)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.System$In.read(System.java:1872)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.BufferedInputStream.read1(BufferedInputStream.java:328)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.BufferedInputStream.read(BufferedInputStream.java:388)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.cs.StreamDecoder.readBytes(StreamDecoder.java:279)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.cs.StreamDecoder.implRead(StreamDecoder.java:322)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.cs.StreamDecoder.read(StreamDecoder.java:186)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.InputStreamReader.read(InputStreamReader.java:183)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.BufferedReader.fill(BufferedReader.java:166)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.BufferedReader.readLine(BufferedReader.java:333)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.io.BufferedReader.readLine(BufferedReader.java:400)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		net.minecrell.terminalconsole.SimpleTerminalConsole.readCommands(SimpleTerminalConsole.java:180)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		net.minecrell.terminalconsole.SimpleTerminalConsole.start(SimpleTerminalConsole.java:143)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		net.minecraft.server.dedicated.DedicatedServer$1.run(DedicatedServer.java:175)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: pool-8-thread-1
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 62 | Suspended: false | Native: false | State: TIMED_WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1804)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1166)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:883)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Netty NIO IO #0
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 63 | Suspended: false | Native: false | State: RUNNABLE
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Thread is waiting on monitor(s):
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		Locked on:java.base@25.0.4.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:130)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		Locked on:java.base@25.0.4.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:130)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.WEPoll.wait(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:108)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:130)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:142)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		io.netty.channel.nio.NioIoHandler.select(NioIoHandler.java:668)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:434)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1204)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: spark-monitoring-1-thread-1
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 64 | Suspended: false | Native: false | State: WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:369)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:4364)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:4310)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1753)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1161)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:883)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: spark-monitoring-1-thread-2
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 65 | Suspended: false | Native: false | State: WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:369)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:4364)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:4310)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1753)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1161)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:883)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: spark-monitoring-1-thread-3
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 66 | Suspended: false | Native: false | State: TIMED_WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1804)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1166)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:883)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: spark-monitoring-1-thread-4
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 67 | Suspended: false | Native: false | State: WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:369)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:4364)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:4310)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1753)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1161)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:883)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Paper Async Task Handler Thread - 0
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 68 | Suspended: false | Native: false | State: WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:369)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:4364)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:4310)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1753)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Dimension-Data-IO-Worker-1
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 75 | Suspended: false | Native: false | State: WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:369)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:4364)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:4310)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1753)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Dimension-Data-IO-Worker-2
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 76 | Suspended: false | Native: false | State: WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:369)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:4364)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:4310)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1753)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Dimension-Data-IO-Worker-3
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 77 | Suspended: false | Native: false | State: WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:369)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:4364)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:4310)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1753)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:31:59] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:31:59] [Paper Watchdog Thread/ERROR]: Current Thread: Dimension-Data-IO-Worker-4
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	PID: 78 | Suspended: false | Native: false | State: WAITING
+[17:31:59] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:369)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:4364)
+[17:31:59] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:4310)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1753)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:32:00] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:32:00] [Paper Watchdog Thread/ERROR]: Current Thread: Craft Async Scheduler Management Thread
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	PID: 79 | Suspended: false | Native: false | State: WAITING
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:369)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:4364)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:4310)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1753)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:32:00] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:32:00] [Paper Watchdog Thread/ERROR]: Current Thread: Paper Async Task Handler Thread - 1
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	PID: 80 | Suspended: false | Native: false | State: WAITING
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:369)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:4364)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:4310)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1753)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:32:00] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:32:00] [Paper Watchdog Thread/ERROR]: Current Thread: Netty NIO IO #1
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	PID: 82 | Suspended: false | Native: false | State: RUNNABLE
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	Thread is waiting on monitor(s):
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		Locked on:java.base@25.0.4.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:130)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		Locked on:java.base@25.0.4.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:130)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.WEPoll.wait(Native Method)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:108)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:130)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:142)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		io.netty.channel.nio.NioIoHandler.select(NioIoHandler.java:668)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:434)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1204)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:32:00] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:32:00] [Paper Watchdog Thread/ERROR]: Current Thread: VirtualThread-unblocker
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	PID: 83 | Suspended: false | Native: false | State: RUNNABLE
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.VirtualThread.takeVirtualThreadListToUnblock(Native Method)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.VirtualThread.unblockVirtualThreads(VirtualThread.java:1519)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.VirtualThread$$Lambda/0x000000002041b930.run(Unknown Source)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:148)
+[17:32:00] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:32:00] [Paper Watchdog Thread/ERROR]: Current Thread: Read-Poller
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	PID: 87 | Suspended: false | Native: true | State: RUNNABLE
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.WEPoll.wait(Native Method)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.WEPollPoller.poll(WEPollPoller.java:61)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.Poller.pollerLoop(Poller.java:248)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.Poller$Pollers$$Lambda/0x000000002041e968.run(Unknown Source)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:148)
+[17:32:00] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:32:00] [Paper Watchdog Thread/ERROR]: Current Thread: Write-Poller
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	PID: 88 | Suspended: false | Native: true | State: RUNNABLE
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.WEPoll.wait(Native Method)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.WEPollPoller.poll(WEPollPoller.java:61)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.Poller.pollerLoop(Poller.java:248)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/sun.nio.ch.Poller$Pollers$$Lambda/0x000000002041f000.run(Unknown Source)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:148)
+[17:32:00] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:32:00] [Paper Watchdog Thread/ERROR]: Current Thread: ForkJoinPool-2-delayScheduler
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	PID: 89 | Suspended: false | Native: false | State: WAITING
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.DelayScheduler.loop(DelayScheduler.java:253)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.DelayScheduler.run(DelayScheduler.java:221)
+[17:32:00] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:32:00] [Paper Watchdog Thread/ERROR]: Current Thread: Async Tab Complete Thread - #0
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	PID: 98 | Suspended: false | Native: false | State: WAITING
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:369)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:4364)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:4310)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1753)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:32:00] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:32:00] [Paper Watchdog Thread/ERROR]: Current Thread: Async Tab Complete Thread - #1
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	PID: 99 | Suspended: false | Native: false | State: WAITING
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:369)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:4364)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:4310)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1753)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:32:00] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:32:00] [Paper Watchdog Thread/ERROR]: Current Thread: Async Tab Complete Thread - #2
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	PID: 100 | Suspended: false | Native: false | State: WAITING
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:369)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:4364)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:4310)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1753)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:32:00] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:32:00] [Paper Watchdog Thread/ERROR]: Current Thread: Async Tab Complete Thread - #3
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	PID: 101 | Suspended: false | Native: false | State: WAITING
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:369)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:4364)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:4310)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1753)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.runWith(Thread.java:1487)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.lang.Thread.run(Thread.java:1474)
+[17:32:00] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:32:00] [Paper Watchdog Thread/ERROR]: Current Thread: Paper DensityBuffer garbage collector
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	PID: 102 | Suspended: false | Native: false | State: TIMED_WAITING
+[17:32:00] [Paper Watchdog Thread/ERROR]: 	Stack:
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/jdk.internal.misc.Unsafe.park(Native Method)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		java.base@25.0.4.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:408)
+[17:32:00] [Paper Watchdog Thread/ERROR]: 		ca.spottedleaf.moonrise.patches.chunk_gen.buffer_alloc.ThreadLocalDensityBufferArena$GarbageCollector.run(ThreadLocalDensityBufferArena.java:186)
+[17:32:00] [Paper Watchdog Thread/ERROR]: ------------------------------
+[17:32:01] [Server thread/INFO]: Saving players
+[17:32:06] [Server thread/INFO]: Lothcat4 lost connection: Disconnected
+[17:32:10] [Server thread/INFO]: System chat: Lothcat4 left the game
+[17:32:11] [Server thread/INFO]: Saving worlds
+[17:32:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[17:32:12] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+[17:32:12] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+[17:32:12] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:overworld'
+[17:32:20] [Server thread/INFO]: [ChunkHolderManager] Saved 752 block chunks, 150 entity chunks, 0 poi chunks in world 'minecraft:overworld' in 7.07s
+[17:32:20] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+[17:32:20] [Server thread/INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+[17:32:22] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[17:32:22] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+[17:32:22] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+[17:32:22] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_nether'
+[17:32:22] [Server thread/INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_nether' in 0.00s
+[17:32:22] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
+[17:32:22] [Server thread/INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
+[17:32:22] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[17:32:22] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+[17:32:22] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+[17:32:22] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_end'
+[17:32:22] [Server thread/INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_end' in 0.00s
+[17:32:22] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_end'
+[17:32:22] [Server thread/INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_end'
+[17:32:23] [Server thread/INFO]: Waiting for all RegionFile I/O tasks to complete...
+[17:32:23] [Server thread/INFO]: All RegionFile I/O tasks to complete
+[17:32:23] [Server thread/INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+[17:32:23] [Server thread/INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...

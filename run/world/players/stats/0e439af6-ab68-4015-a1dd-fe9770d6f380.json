@@ -1,0 +1,38 @@
+{
+  "stats": {
+    "minecraft:used": {
+      "minecraft:wheat": 4,
+      "minecraft:farmland": 54,
+      "minecraft:sand": 1,
+      "minecraft:item_frame": 2,
+      "minecraft:wheat_seeds": 4
+    },
+    "minecraft:picked_up": {
+      "minecraft:apple": 4,
+      "minecraft:wheat_seeds": 53,
+      "minecraft:wheat": 126,
+      "minecraft:melon_seeds": 5,
+      "minecraft:paper": 6
+    },
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 508225,
+      "minecraft:walk_one_cm": 78176,
+      "minecraft:leave_game": 4,
+      "minecraft:walk_under_water_one_cm": 312,
+      "minecraft:play_time": 508225,
+      "minecraft:jump": 76,
+      "minecraft:time_since_death": 508225,
+      "minecraft:drop": 4,
+      "minecraft:sprint_one_cm": 12612,
+      "minecraft:total_world_time": 508225,
+      "minecraft:fly_one_cm": 51106,
+      "minecraft:walk_on_water_one_cm": 5806,
+      "minecraft:crouch_one_cm": 1774,
+      "minecraft:sneak_time": 713
+    },
+    "minecraft:dropped": {
+      "minecraft:wheat": 4
+    }
+  },
+  "DataVersion": 5023
+}

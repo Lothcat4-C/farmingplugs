@@ -1,0 +1,95 @@
+# items.yml - every custom item in the plugin is defined here.
+#
+# Each item has an id (the key) and these options:
+#   material   (required) the vanilla item it is based on
+#   name       display name, MiniMessage colours: <aqua>, <gold>, <light_purple>, <#ff8800> ...
+#   lore       list of lore lines
+#   model      resource pack model: "moonberry_stage0" (uses the mycrops namespace) or "namespace:name"
+#   food       nutrition / saturation / always-edible
+#   consumable seconds / animation / effects
+#
+# Tips:
+#  - Use a base material with no vanilla behaviour for foods (APPLE, PAPER).
+#    SWEET_BERRIES, CARROT or POTATO would be placed as plants by vanilla.
+#  - Every crop needs items called <cropid>_stage0 ... <cropid>_stageN (its growth visuals).
+#    These are only shown on the crop, so any material is fine until your pack models are ready.
+#  - Quote any value containing < > : or # so YAML doesn't misread it.
+
+items:
+
+  # =====================================================================
+  # CABBAGE (grows on farmaland)
+  # =====================================================================
+  cabbage_seeds:
+    material: WHEAT_SEEDS
+    name: "<b><white>Cabbage Seeds"
+    model: "cabbage/cabbage_seeds"
+
+  cabbage:
+    material: WHEAT
+    name: "<b><white>Cabbage"
+    lore:
+      - "<gray>Basically a vegetable wearing 50 layers of"
+      - "<gray>clothing because it's too scared to get cold."
+      - "<gray>It's round, leafy and looks like a lettuce on a"
+      - "<gray>bulk!"
+    food:
+      nutrition: 3
+      saturation: 3.0
+      always-edible: false
+    consumable:
+      seconds: 1.6
+      animation: EAT
+    model: "cabbage/cabbage_item"
+
+  cabbage_stage0:
+    material: WHEAT_SEEDS
+    name: "Cabbage Sprout"
+    model: "cabbage/cabbage_stage0"
+  cabbage_stage1:
+    material: WHEAT
+    name: "Cabbage Growing"
+    model: "cabbage/cabbage_stage1"
+  cabbage_stage2:
+    material: WHEAT
+    name: "Moonberry Maturinh"
+    model: "cabbage/cabbage_stage2"
+  cabbage_stage3:
+    material: WHEAT
+    name: "Moonberry Ripe"
+    model: "cabbage/cabbage_stage3"
+
+    # =====================================================================
+    # LETTUCE (grows on farmaland)
+    # =====================================================================
+  lettuce_seeds:
+    material: WHEAT_SEEDS
+    name: "<b><white>Lettuce Seeds"
+    model: "lettuce/lettuce_seeds"
+
+  lettuce:
+    material: WHEAT
+    name: "<b><white>Lettuce"
+    lore:
+       - "<gray>PLACE HOLDER"
+    food:
+      nutrition: 1
+      saturation: 1.0
+      always-edible: false
+    consumable:
+      seconds: 0.5
+      animation: EAT
+    model: "lettuce/lettuce_item"
+
+  lettuce_stage0:
+    material: WHEAT_SEEDS
+    name: "Lettuce Sprout"
+    model: "lettuce/lettuce_stage0"
+  lettuce_stage1:
+    material: WHEAT
+    name: "Lettuce Growing"
+    model: "lettuce/lettuce_stage1"
+  lettuce_stage2:
+    material: WHEAT
+    name: "Lettuce matured"
+    model: "lettuce/lettuce_stage2"

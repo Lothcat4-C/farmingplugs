@@ -1,0 +1,83 @@
+# crops.yml - every crop in the plugin is defined here. Run /crops reload after editing.
+#
+# Options per crop:
+#   seed           item id (from items.yml) used to plant it                 (required)
+#   stages         number of growth steps; needs items <id>_stage0 .. <id>_stageN
+#   stage-seconds  seconds each stage takes (10 is for testing; try 300+ for real use)
+#   soil           blocks it can grow on, ALWAYS a list. Default: [FARMLAND]
+#                  Use "#minecraft:dirt"-style block tags (quoted!) for groups.
+#   default-rate   growth speed in biomes not listed below (1.0 = normal)
+#   biomes         growth speed per biome id (see F3 screen). 2.0 = twice as fast, 0.0 = never grows
+#   ripe-drops     table rolled when harvesting or breaking a ripe crop
+#   unripe-drops   table rolled when breaking a crop that is still growing
+#                  (default if omitted: one seed)
+#   wild-seeds     chance of dropping seeds when a player breaks plain plants
+#
+# Drop table entries:  item (required), min (default 1), max (default min), chance (0.0-1.0, default 1.0)
+# Every item id must exist in items.yml.
+
+crops:
+
+  # =====================================================================
+  # CABBAGE (grows on farmaland)
+  # =====================================================================
+  cabbage:
+    seed: cabbage_seeds
+    stages: 3
+    stage-seconds: 60
+    soil: [FARMLAND]
+    default-rate: 1.0
+    biomes:
+      "minecraft:swamp": 1.5
+      "minecraft:dark_forest": 0.75
+      "minecraft:snowy_plains": 0.0
+      "minecraft:desert": 0.5
+
+    ripe-drops:
+      - item: cabbage
+        min: 1
+        max: 2
+      - item: cabbage_seeds
+        min: 0
+        max: 2
+        chance: 0.6
+    unripe-drops:
+      - item: cabbage_seeds
+
+    wild-seeds:
+      from: [ SHORT_GRASS, TALL_GRASS, FERN ]
+      chance: 0.05
+      min: 1
+      max: 1
+
+    # =====================================================================
+    # LETTUCE (grows on farmaland)
+    # =====================================================================
+  lettuce:
+    seed: lettuce_seeds
+    stages: 2
+    stage-seconds: 60
+    soil: [ FARMLAND ]
+    default-rate: 1.0
+    biomes:
+      "minecraft:swamp": 1.5
+      "minecraft:dark_forest": 0.75
+      "minecraft:snowy_plains": 0.0
+      "minecraft:desert": 0.5
+
+    ripe-drops:
+      - item: lettuce
+        min: 1
+        max: 6
+      - item: lettuce_seeds
+        min: 0
+        max: 2
+        chance: 0.6
+    unripe-drops:
+      - item: lettuce_seeds
+
+    wild-seeds:
+      from: [ SHORT_GRASS, TALL_GRASS, FERN ]
+      chance: 0.05
+      min: 1
+      max: 1

@@ -1,0 +1,7 @@
+name: farmingplus
+version: '1.0-SNAPSHOT'
+
+main: me.lothcat.farmingplus.Farmingplus
+bootstrapper: me.lothcat.farmingplus.FarmingplusBootstrap
+api-version: '26.3'
+load: POSTWORLD
