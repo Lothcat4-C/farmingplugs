@@ -14,6 +14,7 @@ import me.lothcat.farmingplus.Plugin.Managers.BoardManager;
 import me.lothcat.farmingplus.Plugin.Managers.CropManager;
 import me.lothcat.farmingplus.Plugin.Managers.JarManager;
 import me.lothcat.farmingplus.Plugin.Managers.ManagerHelpers.StationRecipes;
+import me.lothcat.farmingplus.Plugin.Managers.PoisonManager;
 import me.lothcat.farmingplus.Plugin.Managers.PotManager;
 import me.lothcat.farmingplus.Plugin.Managers.RackManager;
 import me.lothcat.farmingplus.Plugin.Stats.CropStats;
@@ -36,6 +37,7 @@ public final class Farmingplus extends JavaPlugin {
     private PotManager pots;
     private BoardManager boards;
     private RackManager racks;
+    private PoisonManager poisons;
 
 
     @Override
@@ -57,6 +59,8 @@ public final class Farmingplus extends JavaPlugin {
         racks.load();
         recipes = new StationRecipes(this);
         recipes.load();
+        poisons = new PoisonManager(this);
+        poisons.load();
         Occupied.register(crops::isCrop);
         Occupied.register(jars::isJar);
         Occupied.register(pots::isPot);
@@ -64,8 +68,11 @@ public final class Farmingplus extends JavaPlugin {
         Occupied.register(racks::isRack);
 
         getServer().getPluginManager().registerEvents(recipes, this);
-        getServer().getPluginManager().registerEvents(new PotListener(pots), this);
+        PotListener potListener = new PotListener(pots);
+        getServer().getPluginManager().registerEvents(potListener, this);
         getServer().getScheduler().runTaskTimer(this, pots::tick, 20L, 20L);
+        // After the pot tick (same tick, run in scheduling order), so menus show this second's progress
+        getServer().getScheduler().runTaskTimer(this, potListener::tickMenus, 20L, 20L);
         getServer().getPluginManager().registerEvents(new JarListener(jars), this);
         getServer().getPluginManager().registerEvents(new RemainderListener(), this);
         getServer().getScheduler().runTaskTimer(this, jars::tick, 20L, 20L);
@@ -78,6 +85,7 @@ public final class Farmingplus extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new CropListener(crops, stats), this);
         getServer().getPluginManager().registerEvents(new CropProtectionListener(crops), this);
         getServer().getPluginManager().registerEvents(new MenuListener(), this);
+        getServer().getPluginManager().registerEvents(new PoisonListener(this, poisons), this);
         getServer().getScheduler().runTaskTimer(this, crops::tick, 20L, 20L);
         getServer().getScheduler().runTaskTimer(this, crops::flush, 100L, 100L);
         getServer().getScheduler().runTaskTimer(this, crops::drainPending, 1L, 1L);
@@ -175,6 +183,7 @@ public final class Farmingplus extends JavaPlugin {
         boards.load();
         racks.load();
         recipes.load();
+        poisons.load();
 
         loadLoadedChunks();
     }

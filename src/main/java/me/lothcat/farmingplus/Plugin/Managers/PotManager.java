@@ -80,6 +80,8 @@ public final class PotManager {
         int servingsLeft;
         boolean onCampfire;       // which look it's showing; checked each tick in case the block below changes
 
+        public int servingsLeft() { return servingsLeft; }
+
         PlacedPot(Block block, ItemDisplay display, Interaction hitbox, float yaw, State state,
                   List<String> contents, String recipeId, long progressMs, int servingsLeft) {
             this.block = block;
@@ -211,6 +213,18 @@ public final class PotManager {
 
     public PlacedPot byHitbox(UUID id) { return byHitbox.get(id); }
 
+    /** False once the pot has been picked up, broken or unloaded (an open menu then closes). */
+    public boolean isActive(PlacedPot p) { return pots.get(p.block) == p; }
+
+    public static int maxIngredients() { return MAX_INGREDIENTS; }
+
+    /** How far through cooking it is, 0 to 1 (0 unless it's cooking). */
+    public double progress(PlacedPot p) {
+        PotRecipe r = recipes.get(p.recipeId);
+        if (p.state != State.COOKING || r == null) return 0;
+        return Math.min(1.0, p.progressMs / (double) r.millis());
+    }
+
     public long secondsLeft(PlacedPot p) {
         PotRecipe r = recipes.get(p.recipeId);
         if (r == null) return 0;
@@ -261,6 +275,28 @@ public final class PotManager {
         refresh(p);
         save(p.block.getChunk());
         return match != null ? AddResult.STARTED : AddResult.ADDED;
+    }
+
+    /**
+     * Takes one ingredient back out (filling or cooking only). Cooking stops and the pot checks again
+     * whether what's left is a full recipe, which starts cooking from the beginning.
+     * Returns the item to give back, or null if there's nothing at that position.
+     */
+    public ItemStack takeOut(PlacedPot p, int index) {
+        if ((p.state != State.FILLING && p.state != State.COOKING) || index < 0 || index >= p.contents.size()) return null;
+        String key = p.contents.remove(index);
+        if (p.contents.isEmpty()) {
+            p.state = State.EMPTY;
+            p.recipeId = null;
+        } else {
+            PotRecipe match = findExact(p.contents);
+            p.state = match != null ? State.COOKING : State.FILLING;
+            p.recipeId = match != null ? match.id() : null;
+        }
+        p.progressMs = 0;
+        refresh(p);
+        save(p.block.getChunk());
+        return Ingredients.stackOf(key);
     }
 
     /** Takes one portion of the finished food. The caller removes the container from the player's hand. */

@@ -20,6 +20,8 @@ This plugin is being made with heavy **help from AI**. If a user has offence to 
 - Drying rack recipes (contained in Recipes)
 - Two block high crops (set `height: 2` in crops.yml)
 - Dispensers with bone meal grow custom crops
+- Cooking pot menu: right-click a pot to add or take out ingredients, watch it cook and serve it
+- Poisons (poisons.yml): hold one in the offhand and right-click to poison the food in your main hand without changing how it looks
 
 **Planed Feachers**
   - custom fish

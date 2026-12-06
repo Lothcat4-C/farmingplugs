@@ -1,0 +1,48 @@
+# poisons.yml - poisons that can be slipped into any food or drink.
+#
+# How players use them: hold the poison in the OFFHAND and the food in the MAIN HAND, then right-click.
+# The food looks exactly the same afterwards (same name, same lore, same look); the poison is stored in
+# the item's hidden data. Whoever eats it gets the poison below. Cooking or crafting the food into
+# something else removes the poison.
+# Note: a poisoned stack won't stack with clean food of the same kind, and on vanilla foods the F3+H
+# advanced tooltip shows one more "component". Nothing else gives it away.
+#
+# The key must be an item id from items.yml (and must NOT be food itself).
+#   covers      how many food items one poison item poisons (default 1). 0 = the whole stack in the hand.
+#               With a bigger stack, only that many are poisoned; the clean rest goes back to the inventory.
+#   delay       seconds after eating before the effects and damage hit (default 0)
+#   effects     potion effects: type, seconds, amplifier (0 = level I)
+#   damage      instant damage in health points (2 = one heart). Ignores armour.
+#   kill-after  makes it LETHAL: the eater dies this many seconds after eating. Logging out doesn't
+#               escape it: it happens when they come back. A totem of undying can still save them.
+
+poisons:
+
+  sleeping_draught:
+    covers: 1
+    delay: 3
+    effects:
+      - { type: slowness, seconds: 20, amplifier: 2 }
+      - { type: blindness, seconds: 10 }
+      - { type: nausea, seconds: 15 }
+
+  weakening_tincture:
+    covers: 4
+    effects:
+      - { type: weakness, seconds: 60, amplifier: 1 }
+      - { type: hunger, seconds: 30, amplifier: 1 }
+      - { type: mining_fatigue, seconds: 60 }
+
+  vipers_venom:
+    covers: 1
+    damage: 6
+    effects:
+      - { type: poison, seconds: 8, amplifier: 1 }
+
+  nightshade_extract:          # lethal
+    covers: 1
+    delay: 5
+    kill-after: 20
+    effects:
+      - { type: poison, seconds: 15 }
+      - { type: darkness, seconds: 15 }

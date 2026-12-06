@@ -201,3 +201,37 @@ items:
       seconds: 1.2
     tags: [meat]
     model: "food/beef_jerky"
+
+
+  # =====================================================================
+  # POISONS (see poisons.yml): hold in the offhand, food in the main hand, right-click
+  # =====================================================================
+  sleeping_draught:
+    material: PAPER
+    name: "<b><blue>Sleeping Draught"
+    lore:
+      - "<gray>Slows and blinds whoever eats the food."
+    model: "poisons/sleeping_draught"
+
+  weakening_tincture:
+    material: PAPER
+    name: "<b><gray>Weakening Tincture"
+    lore:
+      - "<gray>Saps the strength of whoever eats the food."
+      - "<dark_gray>Poisons up to 4 items."
+    model: "poisons/weakening_tincture"
+
+  vipers_venom:
+    material: PAPER
+    name: "<b><green>Viper's Venom"
+    lore:
+      - "<gray>Burns and poisons whoever eats the food."
+    model: "poisons/vipers_venom"
+
+  nightshade_extract:
+    material: PAPER
+    name: "<b><dark_purple>Nightshade Extract"
+    lore:
+      - "<red>Lethal."
+    model: "poisons/nightshade_extract"
+

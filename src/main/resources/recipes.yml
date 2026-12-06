@@ -128,6 +128,27 @@ recipes:
     ingredients: [STICK, STICK, STICK, STRING, STRING]
     result: drying_rack
 
+  # ---------- poisons (crafting table) ----------
+  sleeping_draught:
+    type: combine
+    ingredients: [GLASS_BOTTLE, PHANTOM_MEMBRANE, POPPY]
+    result: sleeping_draught
+
+  weakening_tincture:
+    type: combine
+    ingredients: [GLASS_BOTTLE, FERMENTED_SPIDER_EYE, ROTTEN_FLESH]
+    result: weakening_tincture
+
+  vipers_venom:
+    type: combine
+    ingredients: [GLASS_BOTTLE, SPIDER_EYE, SPIDER_EYE, POISONOUS_POTATO]
+    result: vipers_venom
+
+  nightshade_extract:
+    type: combine
+    ingredients: [GLASS_BOTTLE, WITHER_ROSE, FERMENTED_SPIDER_EYE, POISONOUS_POTATO]
+    result: nightshade_extract
+
 # How fast drying racks work. Run /crops reload after editing.
 #   default-rate   speed in biomes not listed (1.0 = the recipe's seconds)
 #   sun-bonus      multiplier when the rack can see the sky, during the day, in clear weather
