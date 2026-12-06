@@ -128,23 +128,6 @@ recipes:
     ingredients: [STICK, STICK, STICK, STRING, STRING]
     result: drying_rack
 
-# How fast drying racks work. Run /crops reload after editing.
-#   default-rate   speed in biomes not listed (1.0 = the recipe's seconds)
-#   sun-bonus      multiplier when the rack can see the sky, during the day, in clear weather
-#   biomes         speed per biome id (see F3). Rain or snow falling on the rack always pauses it;
-#                  deserts, savannas and badlands never get rain, so they never pause.
-drying-settings:
-  default-rate: 1.0
-  sun-bonus: 1.5
-  biomes:
-    "minecraft:desert": 2.0
-    "minecraft:badlands": 2.0
-    "minecraft:savanna": 1.5
-    "minecraft:nether_wastes": 2.5
-    "minecraft:swamp": 0.5
-    "minecraft:mangrove_swamp": 0.5
-    "minecraft:jungle": 0.6
-
   # ---------- charms (crafting table) ----------
   angler_charm:
     type: combine
@@ -166,3 +149,19 @@ drying-settings:
     ingredients: [angler_charm, lucky_hook_charm, golden_koi, HEART_OF_THE_SEA]
     result: sea_king_charm
 
+# How fast drying racks work. Run /crops reload after editing.
+#   default-rate   speed in biomes not listed (1.0 = the recipe's seconds)
+#   sun-bonus      multiplier when the rack can see the sky, during the day, in clear weather
+#   biomes         speed per biome id (see F3). Rain or snow falling on the rack always pauses it;
+#                  deserts, savannas and badlands never get rain, so they never pause.
+drying-settings:
+  default-rate: 1.0
+  sun-bonus: 1.5
+  biomes:
+    "minecraft:desert": 2.0
+    "minecraft:badlands": 2.0
+    "minecraft:savanna": 1.5
+    "minecraft:nether_wastes": 2.5
+    "minecraft:swamp": 0.5
+    "minecraft:mangrove_swamp": 0.5
+    "minecraft:jungle": 0.6
