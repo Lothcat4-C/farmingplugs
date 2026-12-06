@@ -48,7 +48,7 @@ public final class JarListener implements Listener {
         if (support == null || e.getBlockFace() != BlockFace.UP || !support.getType().isSolid()) return;
 
         Block target = support.getRelative(BlockFace.UP);
-        if (!target.getType().isAir() || crops.isCrop(target) || jars.isJar(target)) return;
+        if (!target.getType().isAir() || Occupied.at(target)) return;
 
         Player p = e.getPlayer();
         float yaw = Math.round((p.getLocation().getYaw() + 180f) / 45f) * 45f;   // face the player, snapped to 45 degrees

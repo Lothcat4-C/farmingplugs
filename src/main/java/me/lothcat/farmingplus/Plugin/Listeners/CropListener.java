@@ -4,6 +4,7 @@ import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
 import me.lothcat.farmingplus.Plugin.Items;
 import me.lothcat.farmingplus.Plugin.Managers.CropManager;
 import me.lothcat.farmingplus.Plugin.Stats.CropStats;
+import me.lothcat.farmingplus.Plugin.Visuals.Occupied;
 import net.kyori.adventure.text.Component;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
@@ -60,7 +61,7 @@ public final class CropListener implements Listener {
         }
 
         Block target = soil.getRelative(BlockFace.UP);
-        if (!target.getType().isAir() || crops.isCrop(target)) return;
+        if (!target.getType().isAir() || Occupied.at(target)) return;
 
         if (type.rateIn(target.getBiome()) <= 0) {
             p.sendActionBar(Component.text("This can't grow in this biome."));

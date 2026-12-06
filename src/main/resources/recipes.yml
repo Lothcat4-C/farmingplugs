@@ -52,3 +52,51 @@ recipes:
     type: combine
     ingredients: ["#fruit", "#fruit", "#fruit", BOWL]
     result: fruit_salad
+
+  # ---------- cutting board (type: board) ----------
+  #   input    the ONE item laid on the board (custom id or UPPERCASE vanilla item, no #tags)
+  #   tool     what you chop with. Default "#knife" (any item tagged knife). Could be e.g. IRON_AXE
+  #   cuts     how many chops it takes (default 3)
+  #   result + amount               one output, or
+  #   results: [{item, min, max, chance}]   several outputs / by-products, rolled like crop drops
+  sliced_cabbage:
+    type: board
+    input: cabbage
+    cuts: 4
+    result: sliced_cabbage
+    amount: 3
+
+  shredded_lettuce:
+    type: board
+    input: lettuce
+    cuts: 2
+    results:
+      - item: shredded_lettuce
+        min: 2
+        max: 3
+      - item: lettuce_seeds        # a small chance to find seeds while shredding
+        chance: 0.1
+
+  board_logs:                      # vanilla items work too: split a log with an axe instead of a knife
+    type: board
+    input: OAK_LOG
+    tool: IRON_AXE
+    cuts: 5
+    result: OAK_PLANKS
+    amount: 6
+
+  # ---------- tools for the board (crafting table) ----------
+  cutting_board:
+    type: combine
+    ingredients: [OAK_SLAB, OAK_SLAB, STICK]
+    result: cutting_board
+
+  flint_knife:
+    type: combine
+    ingredients: [FLINT, STICK]
+    result: flint_knife
+
+  iron_knife:
+    type: combine
+    ingredients: [IRON_INGOT, STICK]
+    result: iron_knife
