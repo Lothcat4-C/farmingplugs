@@ -204,6 +204,100 @@ items:
 
 
   # =====================================================================
+  # FISH (caught from water: see fish.yml for where they live)
+  # =====================================================================
+  river_trout:
+    material: PAPER
+    name: "<b><aqua>River Trout"
+    lore:
+      - "<gray>Found in rivers."
+    tags: [fish]
+    food:
+      nutrition: 3
+      saturation: 1.2
+    model: "fish/river_trout"
+
+  frost_char:
+    material: PAPER
+    name: "<b><white>Frost Char"
+    lore:
+      - "<gray>Lives under the ice of frozen water."
+    tags: [fish]
+    food:
+      nutrition: 3
+      saturation: 1.2
+    model: "fish/frost_char"
+
+  swamp_catfish:
+    material: PAPER
+    name: "<b><dark_green>Swamp Catfish"
+    lore:
+      - "<gray>Whiskered and grumpy. Lives in swamps."
+    tags: [fish]
+    food:
+      nutrition: 4
+      saturation: 1.6
+    model: "fish/swamp_catfish"
+
+  ocean_mackerel:
+    material: PAPER
+    name: "<b><blue>Ocean Mackerel"
+    lore:
+      - "<gray>Caught in the open sea."
+    tags: [fish]
+    food:
+      nutrition: 3
+      saturation: 1.2
+    model: "fish/ocean_mackerel"
+
+  golden_koi:
+    material: PAPER
+    name: "<b><gold>Golden Koi"
+    lore:
+      - "<gray>A rare sight in cherry groves, jungles and rivers."
+    tags: [fish]
+    food:
+      nutrition: 6
+      saturation: 6.0
+    model: "fish/golden_koi"
+
+  # =====================================================================
+  # CHARMS (work anywhere in the inventory: see charms.yml for their stats)
+  # =====================================================================
+  angler_charm:
+    material: PAPER
+    name: "<b><aqua>Angler Charm"
+    lore:
+      - "<gray>Fish bite 15% sooner."
+      - "<dark_gray>Works anywhere in your inventory."
+    model: "charms/angler_charm"
+
+  lucky_hook_charm:
+    material: PAPER
+    name: "<b><green>Lucky Hook Charm"
+    lore:
+      - "<gray>30% chance of a bonus fish."
+      - "<dark_gray>Works anywhere in your inventory."
+    model: "charms/lucky_hook_charm"
+
+  harvest_charm:
+    material: PAPER
+    name: "<b><yellow>Harvest Charm"
+    lore:
+      - "<gray>25% more drops from ripe crops."
+      - "<dark_gray>Works anywhere in your inventory."
+    model: "charms/harvest_charm"
+
+  sea_king_charm:
+    material: PAPER
+    name: "<b><light_purple>Sea King Charm"
+    lore:
+      - "<gray>Fish bite 20% sooner."
+      - "<gray>50% chance of a bonus fish."
+      - "<dark_gray>Works anywhere in your inventory."
+    model: "charms/sea_king_charm"
+
+  # =====================================================================
   # POISONS (see poisons.yml): hold in the offhand, food in the main hand, right-click
   # =====================================================================
   sleeping_draught:
