@@ -17,6 +17,7 @@ This plugin is being made with heavy **help from AI**. If a user has offence to 
 - Custom Pot recipes (contained in Recipes)
 - Custom Jar recipes (contained in Recipes)
 - Custom Cutting Bored recipes (contained in Recipes)
+- Cutting boards in any wood type: give an item `tags: [cutting_board]` in items.yml
 - Drying rack recipes (contained in Recipes)
 - Two block high crops (set `height: 2` in crops.yml)
 - Dispensers with bone meal grow custom crops
