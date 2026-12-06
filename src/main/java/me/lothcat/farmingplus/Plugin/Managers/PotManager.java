@@ -50,6 +50,8 @@ import java.util.UUID;
 public final class PotManager {
     public static final String POT_ID = "cooking_pot";           // the pot item in items.yml
     public static final String FULL_ID = "cooking_pot_full";     // optional look when it holds something
+    public static final String CAMPFIRE_ID = "cooking_pot_campfire";            // optional look on a campfire
+    public static final String CAMPFIRE_FULL_ID = "cooking_pot_campfire_full";  // optional look on a campfire, holding something
 
     private static final float SCALE = 0.8f;                     // size of the pot model, in blocks
     private static final int MAX_INGREDIENTS = 6;
@@ -76,6 +78,7 @@ public final class PotManager {
         String recipeId;
         long progressMs;
         int servingsLeft;
+        boolean onCampfire;       // which look it's showing; checked each tick in case the block below changes
 
         PlacedPot(Block block, ItemDisplay display, Interaction hitbox, float yaw, State state,
                   List<String> contents, String recipeId, long progressMs, int servingsLeft) {
@@ -311,6 +314,7 @@ public final class PotManager {
                 broken.add(p);
                 continue;
             }
+            if (isOnCampfire(b) != p.onCampfire) refresh(p);    // the block below was swapped without breaking the pot
             if (p.state != State.COOKING) continue;
 
             PotRecipe r = recipes.get(p.recipeId);
@@ -452,13 +456,31 @@ public final class PotManager {
     // Entities
     // ------------------------------------------------------------------
 
-    private static ItemStack visual(State state) {
-        if (state == State.EMPTY || !Items.exists(FULL_ID)) return Items.get(POT_ID, 1);
-        return Items.get(FULL_ID, 1);
+    /** Any campfire under the pot, lit or not, normal or soul. */
+    private static boolean isOnCampfire(Block potBlock) {
+        Material below = potBlock.getRelative(BlockFace.DOWN).getType();
+        return below == Material.CAMPFIRE || below == Material.SOUL_CAMPFIRE;
+    }
+
+    /**
+     * Which item the placed pot shows. Every look except cooking_pot is optional in items.yml:
+     *   on a campfire:  cooking_pot_campfire_full (holding something), else cooking_pot_campfire,
+     *                   else the normal looks below
+     *   anywhere else:  cooking_pot_full (holding something), else cooking_pot
+     */
+    private static ItemStack visual(State state, boolean onCampfire) {
+        boolean full = state != State.EMPTY;
+        if (onCampfire) {
+            if (full && Items.exists(CAMPFIRE_FULL_ID)) return Items.get(CAMPFIRE_FULL_ID, 1);
+            if (Items.exists(CAMPFIRE_ID)) return Items.get(CAMPFIRE_ID, 1);
+        }
+        if (full && Items.exists(FULL_ID)) return Items.get(FULL_ID, 1);
+        return Items.get(POT_ID, 1);
     }
 
     private void refresh(PlacedPot p) {
-        p.display.setItemStack(visual(p.state));
+        p.onCampfire = isOnCampfire(p.block);
+        p.display.setItemStack(visual(p.state, p.onCampfire));
     }
 
     private PlacedPot spawn(Block block, State state, List<String> contents, String recipeId,
@@ -469,8 +491,9 @@ public final class PotManager {
         Location displayLoc = base.clone().add(0, SCALE / 2, 0);   // model is centred, so lift it by half its height
         displayLoc.setYaw(yaw);
 
+        boolean onCampfire = isOnCampfire(block);
         ItemDisplay display = w.spawn(displayLoc, ItemDisplay.class, d -> {
-            d.setItemStack(visual(state));
+            d.setItemStack(visual(state, onCampfire));
             d.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.NONE);
             d.setTransformation(new Transformation(new Vector3f(), new AxisAngle4f(),
                     new Vector3f(SCALE), new AxisAngle4f()));
@@ -484,6 +507,7 @@ public final class PotManager {
         });
 
         PlacedPot pot = new PlacedPot(block, display, hitbox, yaw, state, contents, recipeId, progressMs, servingsLeft);
+        pot.onCampfire = onCampfire;
         pots.put(block, pot);
         byHitbox.put(hitbox.getUniqueId(), pot);
         byChunk.computeIfAbsent(ChunkRef.of(block), k -> new HashSet<>()).add(pot);
