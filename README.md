@@ -20,9 +20,11 @@ This plugin is being made with heavy **help from AI**. If a user has offence to 
 - Drying rack recipes (contained in Recipes)
 - Two block high crops (set `height: 2` in crops.yml)
 - Dispensers with bone meal grow custom crops
+- Custom fish per biome (fish.yml), each catch with a random length
+- Fish index: `/fish index` shows which fish you have and haven't caught, and your longest of each
+- Charms (charms.yml) that work anywhere in the inventory: fishing speed, fishing fortune, crop fortune
 
 **Planed Feachers**
-  - custom fish
   - (yet to add)
 
 ## API

@@ -1,0 +1,53 @@
+# fish.yml - custom fish you can catch.
+#
+# When a player fishes up a vanilla fish (cod, salmon, tropical fish or pufferfish), it is swapped for one
+# of the fish below that lives in the biome the bobber is in. Treasure and junk are left alone.
+# If no fish below lives in that biome, the vanilla fish is kept.
+#
+# The key must be an item id from items.yml (lowercase letters, digits, '_', '-' or '.').
+#   biomes   biome ids (see F3 screen). "river" means "minecraft:river". Leave it out and the fish
+#            lives EVERYWHERE, which means vanilla fish are replaced in every biome.
+#   weight   how common it is next to the other fish in the same biome. Weights 10 and 5 in a biome:
+#            the first is caught 2 times out of 3.
+#   length   min / max in cm. Small fish are common and big ones are rare (only about 1 in 20 is in
+#            the top tenth of the range). Each player's longest is kept in their fish index.
+#
+# Every catch is announced with its length and saved to the player's fish index (/fish index).
+# The fish item itself stays the plain item, so caught fish stack and work in every recipe.
+
+fish:
+
+  river_trout:
+    biomes: [river]
+    weight: 10
+    length:
+      min: 20
+      max: 60
+
+  frost_char:
+    biomes: [frozen_river, frozen_ocean, deep_frozen_ocean, snowy_beach]
+    weight: 8
+    length:
+      min: 25
+      max: 80
+
+  swamp_catfish:
+    biomes: [swamp, mangrove_swamp]
+    weight: 8
+    length:
+      min: 30
+      max: 120
+
+  ocean_mackerel:
+    biomes: [ocean, deep_ocean, lukewarm_ocean, deep_lukewarm_ocean, cold_ocean, deep_cold_ocean, warm_ocean, beach]
+    weight: 10
+    length:
+      min: 25
+      max: 50
+
+  golden_koi:                        # rare: weight 2 next to river_trout's 10 in rivers
+    biomes: [cherry_grove, jungle, bamboo_jungle, river]
+    weight: 2
+    length:
+      min: 30
+      max: 90

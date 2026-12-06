@@ -3,6 +3,7 @@ package me.lothcat.farmingplus.Plugin.Listeners;
 import io.papermc.paper.event.block.BlockPreDispenseEvent;
 import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
 import me.lothcat.farmingplus.Plugin.Items;
+import me.lothcat.farmingplus.Plugin.Managers.CharmManager;
 import me.lothcat.farmingplus.Plugin.Managers.CropManager;
 import me.lothcat.farmingplus.Plugin.Stats.CropStats;
 import me.lothcat.farmingplus.Plugin.Visuals.Occupied;
@@ -35,10 +36,12 @@ import java.util.Locale;
 public final class CropListener implements Listener {
     private final CropManager crops;
     private final CropStats stats;
+    private final CharmManager charms;
 
-    public CropListener(CropManager crops, CropStats stats) {
+    public CropListener(CropManager crops, CropStats stats, CharmManager charms) {
         this.crops = crops;
         this.stats = stats;
+        this.charms = charms;
     }
 
     // ------------------------------------------------------------------
@@ -111,7 +114,7 @@ public final class CropListener implements Listener {
             }
             // fully grown + bone meal falls through to harvest
         }
-        if (crops.harvest(crop)) stats.recordHarvest(p, crop.type.id());
+        if (crops.harvest(crop, charms.total(p, CharmManager.Stat.CROP_FORTUNE))) stats.recordHarvest(p, crop.type.id());
     }
 
     // ------------------------------------------------------------------
@@ -178,7 +181,8 @@ public final class CropListener implements Listener {
         if (!breakEvent.callEvent()) return;          // callEvent() returns false if cancelled
 
         boolean ripe = crop.stage >= crop.type.maxStage();
-        crops.breakAt(crop.block, mode != GameMode.CREATIVE);
+        double fortune = ripe ? charms.total(p, CharmManager.Stat.CROP_FORTUNE) : 0;
+        crops.breakAt(crop.block, mode != GameMode.CREATIVE, fortune);
         if (ripe && mode != GameMode.CREATIVE) stats.recordHarvest(p, crop.type.id());
     }
 

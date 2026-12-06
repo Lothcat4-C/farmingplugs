@@ -9,14 +9,18 @@ import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import me.lothcat.farmingplus.Plugin.Items;
 import me.lothcat.farmingplus.Plugin.Listeners.*;
+import me.lothcat.farmingplus.Plugin.Listeners.Menus.FishIndexMenu;
 import me.lothcat.farmingplus.Plugin.Listeners.Menus.StatsMenu;
 import me.lothcat.farmingplus.Plugin.Managers.BoardManager;
+import me.lothcat.farmingplus.Plugin.Managers.CharmManager;
 import me.lothcat.farmingplus.Plugin.Managers.CropManager;
+import me.lothcat.farmingplus.Plugin.Managers.FishManager;
 import me.lothcat.farmingplus.Plugin.Managers.JarManager;
 import me.lothcat.farmingplus.Plugin.Managers.ManagerHelpers.StationRecipes;
 import me.lothcat.farmingplus.Plugin.Managers.PotManager;
 import me.lothcat.farmingplus.Plugin.Managers.RackManager;
 import me.lothcat.farmingplus.Plugin.Stats.CropStats;
+import me.lothcat.farmingplus.Plugin.Stats.FishIndex;
 import me.lothcat.farmingplus.Plugin.Visuals.Occupied;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Chunk;
@@ -36,6 +40,9 @@ public final class Farmingplus extends JavaPlugin {
     private PotManager pots;
     private BoardManager boards;
     private RackManager racks;
+    private CharmManager charms;
+    private FishManager fish;
+    private FishIndex fishIndex;
 
 
     @Override
@@ -57,6 +64,11 @@ public final class Farmingplus extends JavaPlugin {
         racks.load();
         recipes = new StationRecipes(this);
         recipes.load();
+        charms = new CharmManager(this);
+        charms.load();
+        fish = new FishManager(this);
+        fish.load();
+        fishIndex = new FishIndex(this);
         Occupied.register(crops::isCrop);
         Occupied.register(jars::isJar);
         Occupied.register(pots::isPot);
@@ -75,9 +87,10 @@ public final class Farmingplus extends JavaPlugin {
         getServer().getScheduler().runTaskTimer(this, racks::tick, 20L, 20L);
         getServer().getPluginManager().addPermission(new Permission("mycrops.give", PermissionDefault.OP));
         getServer().getPluginManager().addPermission(new Permission("mycrops.admin", PermissionDefault.OP));
-        getServer().getPluginManager().registerEvents(new CropListener(crops, stats), this);
+        getServer().getPluginManager().registerEvents(new CropListener(crops, stats, charms), this);
         getServer().getPluginManager().registerEvents(new CropProtectionListener(crops), this);
-        getServer().getPluginManager().registerEvents(new MenuListener(), this);
+        getServer().getPluginManager().registerEvents(new MenuListener(this), this);
+        getServer().getPluginManager().registerEvents(new FishListener(fish, fishIndex, charms), this);
         getServer().getScheduler().runTaskTimer(this, crops::tick, 20L, 20L);
         getServer().getScheduler().runTaskTimer(this, crops::flush, 100L, 100L);
         getServer().getScheduler().runTaskTimer(this, crops::drainPending, 1L, 1L);
@@ -136,11 +149,25 @@ public final class Farmingplus extends JavaPlugin {
                                     .requires(src -> src.getSender().hasPermission("mycrops.admin"))
                                     .executes(ctx -> {
                                         reloadAll();
-                                        ctx.getSource().getSender().sendMessage(Component.text("Crops and items reloaded."));
+                                        ctx.getSource().getSender().sendMessage(Component.text("Items, crops, recipes, fish and charms reloaded."));
                                         return Command.SINGLE_SUCCESS;
                                     }))
                             .build(),
                     "Crop commands");
+
+            // /fish index
+            commands.register(
+                    Commands.literal("fish")
+                            .then(Commands.literal("index").executes(ctx -> {
+                                if (!(ctx.getSource().getSender() instanceof Player p)) {
+                                    ctx.getSource().getSender().sendMessage(Component.text("Players only."));
+                                    return 0;
+                                }
+                                p.openInventory(new FishIndexMenu(fish, fishIndex, p, 0).getInventory());
+                                return Command.SINGLE_SUCCESS;
+                            }))
+                            .build(),
+                    "Fish commands");
         });
     }
 
@@ -159,7 +186,7 @@ public final class Farmingplus extends JavaPlugin {
         return Command.SINGLE_SUCCESS;
     }
 
-    /** Re-reads items.yml, crops.yml and recipes.yml and respawns everything placed in loaded chunks. */
+    /** Re-reads items.yml, crops.yml, recipes.yml, fish.yml and charms.yml and respawns everything placed in loaded chunks. */
     private void reloadAll() {
         // Take everything down first (each writes its pending data), then load the configs, then respawn
         crops.removeAll();
@@ -175,6 +202,8 @@ public final class Farmingplus extends JavaPlugin {
         boards.load();
         racks.load();
         recipes.load();
+        charms.load();
+        fish.load();
 
         loadLoadedChunks();
     }
