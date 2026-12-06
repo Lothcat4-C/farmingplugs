@@ -1,0 +1,171 @@
+package me.lothcat.farmingplus;
+
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
+import io.papermc.paper.command.brigadier.Commands;
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import me.lothcat.farmingplus.Plugin.Items;
+import me.lothcat.farmingplus.Plugin.Listeners.*;
+import me.lothcat.farmingplus.Plugin.Listeners.Menus.StatsMenu;
+import me.lothcat.farmingplus.Plugin.Managers.CropManager;
+import me.lothcat.farmingplus.Plugin.Managers.JarManager;
+import me.lothcat.farmingplus.Plugin.Managers.ManagerHelpers.StationRecipes;
+import me.lothcat.farmingplus.Plugin.Managers.PotManager;
+import me.lothcat.farmingplus.Plugin.Stats.CropStats;
+import me.lothcat.farmingplus.Plugin.Visuals.Occupied;
+import net.kyori.adventure.text.Component;
+import org.bukkit.Chunk;
+import org.bukkit.World;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.permissions.Permission;
+import org.bukkit.permissions.PermissionDefault;
+import org.bukkit.plugin.java.JavaPlugin;
+
+
+public final class Farmingplus extends JavaPlugin {
+    private CropManager crops;
+    private CropStats stats;
+    private StationRecipes recipes;
+    private JarManager jars;
+    private PotManager pots;
+
+
+    @Override
+    public void onEnable() {
+        Items.init(this);
+        Items.load(this);
+
+
+        stats = new CropStats(this);
+        pots = new PotManager(this);
+        pots.load();
+        crops = new CropManager(this);
+        crops.load();
+        jars = new JarManager(this);
+        jars.load();
+        recipes = new StationRecipes(this);
+        recipes.load();
+        Occupied.register(crops::isCrop);
+        Occupied.register(jars::isJar);
+        Occupied.register(pots::isPot);
+
+        getServer().getPluginManager().registerEvents(recipes, this);
+        getServer().getPluginManager().registerEvents(new PotListener(pots), this);
+        getServer().getScheduler().runTaskTimer(this, pots::tick, 20L, 20L);
+        getServer().getPluginManager().registerEvents(new JarListener(jars, crops), this);
+        getServer().getPluginManager().registerEvents(new RemainderListener(), this);
+        getServer().getScheduler().runTaskTimer(this, jars::tick, 20L, 20L);
+        getServer().getPluginManager().addPermission(new Permission("mycrops.give", PermissionDefault.OP));
+        getServer().getPluginManager().addPermission(new Permission("mycrops.admin", PermissionDefault.OP));
+        getServer().getPluginManager().registerEvents(new CropListener(crops, stats), this);
+        getServer().getPluginManager().registerEvents(new CropProtectionListener(crops), this);
+        getServer().getPluginManager().registerEvents(new MenuListener(), this);
+        getServer().getScheduler().runTaskTimer(this, crops::tick, 20L, 20L);
+        getServer().getScheduler().runTaskTimer(this, crops::flush, 100L, 100L);
+        getServer().getScheduler().runTaskTimer(this, crops::drainPending, 1L, 1L);
+
+        for (World w : getServer().getWorlds())
+            for (Chunk c : w.getLoadedChunks()) pots.loadChunk(c);
+        for (World w : getServer().getWorlds())
+            for (Chunk c : w.getLoadedChunks()) jars.loadChunk(c);
+        for (World w : getServer().getWorlds()) {
+            for (Chunk c : w.getLoadedChunks()) crops.loadChunk(c);
+        }
+
+        registerCommands();
+    }
+
+    @Override
+    public void onDisable() {
+        if (crops != null) crops.removeAll();   // saved data stays in the chunks
+        if (jars != null) jars.removeAll();
+        if (pots != null) pots.removeAll();
+    }
+
+    // ------------------------------------------------------------------
+    // Commands (paper-plugin.yml has no 'commands:' section, so we use Brigadier)
+    // ------------------------------------------------------------------
+
+    private void registerCommands() {
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            Commands commands = event.registrar();
+
+            // /moonitem <id> [amount]
+            commands.register(
+                    Commands.literal("moonitem")
+                            .requires(src -> src.getSender().hasPermission("mycrops.give"))
+                            .then(Commands.argument("id", StringArgumentType.word())
+                                    .suggests((ctx, builder) -> {
+                                        String typed = builder.getRemainingLowerCase();
+                                        Items.ids().stream()
+                                                .filter(id -> id.toLowerCase().startsWith(typed))
+                                                .forEach(builder::suggest);
+                                        return builder.buildFuture();
+                                    })
+                                    .executes(ctx -> give(ctx, 1))
+                                    .then(Commands.argument("amount", IntegerArgumentType.integer(1, 64))
+                                            .executes(ctx -> give(ctx, IntegerArgumentType.getInteger(ctx, "amount")))))
+                            .build(),
+                    "Give a custom item");
+
+            // /crops stats   and   /crops reload
+            commands.register(
+                    Commands.literal("crops")
+                            .then(Commands.literal("stats").executes(ctx -> {
+                                if (!(ctx.getSource().getSender() instanceof Player p)) {
+                                    ctx.getSource().getSender().sendMessage(Component.text("Players only."));
+                                    return 0;
+                                }
+                                p.openInventory(new StatsMenu(crops, stats, p).getInventory());
+                                return Command.SINGLE_SUCCESS;
+                            }))
+                            .then(Commands.literal("reload")
+                                    .requires(src -> src.getSender().hasPermission("mycrops.admin"))
+                                    .executes(ctx -> {
+                                        reloadAll();
+                                        ctx.getSource().getSender().sendMessage(Component.text("Crops and items reloaded."));
+                                        return Command.SINGLE_SUCCESS;
+                                    }))
+                            .build(),
+                    "Crop commands");
+        });
+    }
+
+    private int give(CommandContext<CommandSourceStack> ctx, int amount) {
+        CommandSender sender = ctx.getSource().getSender();
+        if (!(sender instanceof Player p)) {
+            sender.sendMessage(Component.text("Only players can receive items."));
+            return 0;
+        }
+        String id = StringArgumentType.getString(ctx, "id");
+        if (!Items.exists(id)) {
+            sender.sendMessage(Component.text("Unknown item: " + id));
+            return 0;
+        }
+        p.getInventory().addItem(Items.get(id, amount));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    /** Re-reads items.yml and crops.yml and respawns every crop's visuals. */
+    private void reloadAll() {
+        crops.removeAll();
+        Items.load(this);
+        crops.load();
+        recipes.load();
+        for (World w : getServer().getWorlds()) {
+            for (Chunk c : w.getLoadedChunks()) crops.loadChunk(c);
+        }
+        jars.removeAll();
+        jars.load();
+        for (World w : getServer().getWorlds())
+            for (Chunk c : w.getLoadedChunks()) jars.loadChunk(c);
+        pots.removeAll();
+        pots.load();
+        for (World w : getServer().getWorlds())
+            for (Chunk c : w.getLoadedChunks()) pots.loadChunk(c);
+    }
+}

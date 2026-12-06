@@ -1,0 +1,54 @@
+# recipes.yml - station recipes that use VANILLA blocks. Run /crops reload after editing.
+#
+# type:
+#   cutting     stonecutter            input, result, amount
+#   campfire    campfire (slow, on-block cooking)   input, result, seconds, xp
+#   smoker      smoker (fast food cooking)          input, result, seconds, xp
+#   furnace     furnace                             input, result, seconds, xp
+#   blasting    blast furnace                       input, result, seconds, xp
+#   combine     crafting table (shapeless, 1-9 ingredients)   ingredients, result, amount
+#
+# Ingredients and results can be:
+#   moonberry        a custom item id from items.yml (lowercase)
+#   SUGAR            a vanilla item (UPPERCASE material name)
+#   "#fruit"         any custom item with  tags: [fruit]  in items.yml  (QUOTE the #, or YAML drops it)
+#
+# Repeat an ingredient to need several of it. Recipe ids must be lowercase letters, digits, _ or -.
+#
+# Because every form of an ingredient is its own item (moonberry -> chopped_moonberry -> ...),
+# recipes chain together naturally: cut it, cook it, or combine it in any order you define.
+
+recipes:
+
+  # ---------- cutting (stonecutter) ----------
+  chopped_moonberry:
+    type: cutting
+    input: moonberry
+    result: chopped_moonberry
+    amount: 2
+
+  # ---------- cooking (campfire / smoker) ----------
+  baked_moonberry:
+    type: campfire
+    input: moonberry
+    result: baked_moonberry
+    seconds: 25
+    xp: 0.2
+
+  baked_chopped_moonberry:           # the same ingredient can be cooked after cutting too
+    type: smoker
+    input: chopped_moonberry
+    result: baked_moonberry
+    seconds: 8
+    xp: 0.1
+
+  # ---------- combining (crafting table) ----------
+  moonberry_pie:
+    type: combine
+    ingredients: [chopped_moonberry, chopped_moonberry, SUGAR, WHEAT, EGG]
+    result: moonberry_pie
+
+  fruit_salad:                       # works with ANY items tagged "fruit"
+    type: combine
+    ingredients: ["#fruit", "#fruit", "#fruit", BOWL]
+    result: fruit_salad
