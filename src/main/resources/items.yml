@@ -165,3 +165,27 @@ items:
       seconds: 0.8
     tags: [greens]
     model: "lettuce/shredded_lettuce"
+
+  # =====================================================================
+  # DRYING RACK
+  # =====================================================================
+  drying_rack:
+    material: PAPER
+    name: "<white>Drying Rack"
+    lore:
+      - "<gray>Hang up to 4 things on it to dry."
+      - "<gray>Dries faster in the sun, stops in the rain."
+    model: "tools/drying_rack"
+
+  beef_jerky:
+    material: PAPER
+    name: "<white>Beef Jerky"
+    lore:
+      - "<gray>Chewy, salty and keeps forever."
+    food:
+      nutrition: 5
+      saturation: 6.0
+    consumable:
+      seconds: 1.2
+    tags: [meat]
+    model: "food/beef_jerky"

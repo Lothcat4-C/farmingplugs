@@ -15,6 +15,7 @@ import me.lothcat.farmingplus.Plugin.Managers.CropManager;
 import me.lothcat.farmingplus.Plugin.Managers.JarManager;
 import me.lothcat.farmingplus.Plugin.Managers.ManagerHelpers.StationRecipes;
 import me.lothcat.farmingplus.Plugin.Managers.PotManager;
+import me.lothcat.farmingplus.Plugin.Managers.RackManager;
 import me.lothcat.farmingplus.Plugin.Stats.CropStats;
 import me.lothcat.farmingplus.Plugin.Visuals.Occupied;
 import net.kyori.adventure.text.Component;
@@ -34,6 +35,7 @@ public final class Farmingplus extends JavaPlugin {
     private JarManager jars;
     private PotManager pots;
     private BoardManager boards;
+    private RackManager racks;
 
 
     @Override
@@ -51,12 +53,15 @@ public final class Farmingplus extends JavaPlugin {
         jars.load();
         boards = new BoardManager(this);
         boards.load();
+        racks = new RackManager(this);
+        racks.load();
         recipes = new StationRecipes(this);
         recipes.load();
         Occupied.register(crops::isCrop);
         Occupied.register(jars::isJar);
         Occupied.register(pots::isPot);
         Occupied.register(boards::isBoard);
+        Occupied.register(racks::isRack);
 
         getServer().getPluginManager().registerEvents(recipes, this);
         getServer().getPluginManager().registerEvents(new PotListener(pots), this);
@@ -66,6 +71,8 @@ public final class Farmingplus extends JavaPlugin {
         getServer().getScheduler().runTaskTimer(this, jars::tick, 20L, 20L);
         getServer().getPluginManager().registerEvents(new BoardListener(boards), this);
         getServer().getScheduler().runTaskTimer(this, boards::tick, 20L, 20L);
+        getServer().getPluginManager().registerEvents(new RackListener(racks), this);
+        getServer().getScheduler().runTaskTimer(this, racks::tick, 20L, 20L);
         getServer().getPluginManager().addPermission(new Permission("mycrops.give", PermissionDefault.OP));
         getServer().getPluginManager().addPermission(new Permission("mycrops.admin", PermissionDefault.OP));
         getServer().getPluginManager().registerEvents(new CropListener(crops, stats), this);
@@ -81,6 +88,8 @@ public final class Farmingplus extends JavaPlugin {
             for (Chunk c : w.getLoadedChunks()) jars.loadChunk(c);
         for (World w : getServer().getWorlds())
             for (Chunk c : w.getLoadedChunks()) boards.loadChunk(c);
+        for (World w : getServer().getWorlds())
+            for (Chunk c : w.getLoadedChunks()) racks.loadChunk(c);
         for (World w : getServer().getWorlds()) {
             for (Chunk c : w.getLoadedChunks()) crops.loadChunk(c);
         }
@@ -94,6 +103,7 @@ public final class Farmingplus extends JavaPlugin {
         if (jars != null) jars.removeAll();
         if (pots != null) pots.removeAll();
         if (boards != null) boards.removeAll();
+        if (racks != null) racks.removeAll();
     }
 
     // ------------------------------------------------------------------
@@ -181,5 +191,9 @@ public final class Farmingplus extends JavaPlugin {
         boards.load();
         for (World w : getServer().getWorlds())
             for (Chunk c : w.getLoadedChunks()) boards.loadChunk(c);
+        racks.removeAll();
+        racks.load();
+        for (World w : getServer().getWorlds())
+            for (Chunk c : w.getLoadedChunks()) racks.loadChunk(c);
     }
 }
